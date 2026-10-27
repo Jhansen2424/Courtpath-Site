@@ -1,8 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getStripe } from "@/lib/stripe";
-import { PLAN_BILLING, isPlan, priceFor, quantityFor, sealPassword, trialEnd, accountExists } from "@/lib/billing";
-import { CALIFORNIA_SIGNUP_OPEN, SITE_DEMO, formatDate } from "@/lib/plans";
+import { PLAN_BILLING, isPlan, priceFor, quantityFor, sealPassword, trialEnd, checkAccount } from "@/lib/billing";
+import { BAR_STATES, CALIFORNIA_SIGNUP_OPEN, SITE_DEMO, formatDate, type BarState } from "@/lib/plans";
 import { firstTouchMetadata } from "@/lib/firstTouch";
+import { CONTACT } from "@/lib/site";
 
 /**
  * Signup: check the form, then send the attorney to Stripe Checkout to put a card on file.
@@ -33,7 +34,7 @@ export async function POST(request: NextRequest) {
       address1: text(b.address1), address2: text(b.address2), city: text(b.city, 100), state: text(b.state, 30), zip: text(b.zip, 15),
       teamName: text(b.teamName, 120),
       // Where the attorney files: the California plan is California's; everything else is Utah's.
-      barState: plan === "california" ? "CA" : "UT",
+      barState: (plan === "california" ? "CA" : "UT") as BarState,
     };
     const password = typeof b.password === "string" ? b.password : "";
     // The same rules the app applies when it creates the account, checked before any card is taken.
@@ -42,7 +43,7 @@ export async function POST(request: NextRequest) {
     if (!f.lastName) problems.push("last name");
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email)) problems.push("email");
     if (password.length < 8 || password.length > 200) problems.push("password (8 or more characters)");
-    if (!/^\d{1,10}$/.test(f.bar)) problems.push("bar number (digits only)");
+    if (!/^\d{1,10}$/.test(f.bar) || !/[1-9]/.test(f.bar)) problems.push("bar number (digits only)");
     // Firm is the only plan that needs a firm name; Unlimited yearly is per attorney but one attorney.
     if (plan === "gold" && !f.teamName) problems.push("firm name");
     if (problems.length) return NextResponse.json({ error: `Check these fields: ${problems.join(", ")}` }, { status: 400 });
@@ -54,10 +55,18 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "This plan is not available online yet. Please call or contact us to sign up." }, { status: 503 });
     }
 
-    if ((await accountExists(f.email)) === true) {
+    const known = await checkAccount(f.email, f.bar, f.barState);
+    if (known?.exists) {
       return NextResponse.json({
         error: "There is already a Courtpath account with this email. Log in to the app, or add a card to your account at courtpath.com/billing.",
         code: "exists",
+      }, { status: 409 });
+    }
+    // Court messages and filings follow the bar number, so each one can have only one account.
+    if (known?.barTaken) {
+      return NextResponse.json({
+        error: `This ${BAR_STATES[f.barState].bar} already has a Courtpath account. If it's yours, call us at ${CONTACT.phoneDisplay} or email ${CONTACT.email} and we'll help.`,
+        code: "bar-taken",
       }, { status: 409 });
     }
 
