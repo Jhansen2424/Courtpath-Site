@@ -139,18 +139,18 @@ export default function SignupPage({ params }: { params: Promise<{ plan: string 
     );
   }
 
-  // California's link before California sign-up is switched on: the waitlist instead of the form.
+  // California's link before California sign-up is switched on: reserve a pilot spot instead of the form.
   if (plan === "california" && !CALIFORNIA_SIGNUP_OPEN) {
     return (
       <main id="main-content">
         <SignupHeader />
         <section className="min-h-[60vh] flex items-center justify-center bg-gradient-to-b from-white to-gray-50 px-4 py-12">
           <div className="w-full max-w-xl text-center">
-            <h1 className="text-3xl font-bold text-gray-900 mb-4">California is coming</h1>
+            <h1 className="text-3xl font-bold text-gray-900 mb-4">Reserve a California pilot spot</h1>
             <p className="text-gray-600 mb-8">
-              Courtpath is getting ready to file in California&apos;s Tyler (eFileCA) courts:
-              ${CA_RATE} per attorney a month, unlimited filings, first month free. Join the waitlist and we&apos;ll email you the
-              day sign-up opens.
+              Courtpath is opening in California&apos;s Tyler (eFileCA) courts with a small group of firms:
+              ${CA_RATE} per attorney a month, unlimited filings, first month free. Reserve a spot and we&apos;ll set up your firm
+              and help with your first filing.
             </p>
             <div className="mb-8">
               <WaitlistForm />

@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { track } from "@/lib/analytics";
 import { ADS_CA_WAITLIST_SEND_TO, reportConversion } from "@/lib/ads";
-import { CA_COUNTIES, CA_PRACTICES, CA_VOLUMES } from "@/lib/californiaWaitlist";
+import { CA_COUNTIES, CA_PRACTICES, CA_VOLUMES, isQualified } from "@/lib/californiaWaitlist";
 import { readFirstTouch, rememberFirstTouch } from "@/lib/firstTouch";
 
 // The California waitlist: what /signup/california shows until California sign-up opens. Each entry
@@ -43,8 +43,11 @@ export default function WaitlistForm() {
         setState("idle");
         return;
       }
-      track("join_waitlist", { plan: "california", county: form.county });
-      if (ADS_CA_WAITLIST_SEND_TO) reportConversion(ADS_CA_WAITLIST_SEND_TO);
+      // Every request is counted in GA4; only firms with 10+ filings a month count for Google Ads, so the
+      // ads learn from firms that can pay (lib/californiaWaitlist.ts isQualified).
+      const qualified = isQualified(form.filings);
+      track("join_waitlist", { plan: "california", qualified: qualified ? "yes" : "no" });
+      if (qualified && ADS_CA_WAITLIST_SEND_TO) reportConversion(ADS_CA_WAITLIST_SEND_TO);
       setState("done");
     } catch {
       setError("That didn't go through. Please check your connection and try again.");
@@ -55,8 +58,8 @@ export default function WaitlistForm() {
   if (state === "done") {
     return (
       <div role="status" className="rounded-xl border border-green-200 bg-green-50 p-6 text-left">
-        <p className="text-lg font-semibold text-gray-900">You&apos;re on the list, {form.firstName}.</p>
-        <p className="mt-2 text-gray-700">We&apos;ll email {form.email} the day California sign-up opens. Your first 30 days will be free.</p>
+        <p className="text-lg font-semibold text-gray-900">Your spot is reserved, {form.firstName}.</p>
+        <p className="mt-2 text-gray-700">We&apos;ll be in touch at {form.email} before California sign-up opens. Your first 30 days will be free.</p>
       </div>
     );
   }
@@ -108,8 +111,8 @@ export default function WaitlistForm() {
         </div>
         <div>
           <label htmlFor="wl-filings" className={labelClass}>Filings a month</label>
-          <select id="wl-filings" value={form.filings} onChange={set("filings")} className={inputClass}>
-            <option value="">Choose</option>
+          <select id="wl-filings" required value={form.filings} onChange={set("filings")} className={inputClass}>
+            <option value="" disabled>Choose</option>
             {CA_VOLUMES.map((c) => <option key={c}>{c}</option>)}
           </select>
         </div>
@@ -125,9 +128,9 @@ export default function WaitlistForm() {
         disabled={state === "sending"}
         className="w-full py-4 bg-accent hover:bg-accent-light text-primary-dark font-bold rounded-lg transition-all hover:shadow-lg disabled:opacity-60 disabled:cursor-not-allowed"
       >
-        {state === "sending" ? "Sending…" : "Join the waitlist"}
+        {state === "sending" ? "Sending…" : "Reserve my spot"}
       </button>
-      <p className="text-xs text-gray-500">We&apos;ll use this to tell you when California sign-up opens and to answer your questions.</p>
+      <p className="text-xs text-gray-500">We&apos;ll use this to set up your pilot, tell you when California sign-up opens and answer your questions.</p>
     </form>
   );
 }

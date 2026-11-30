@@ -146,7 +146,7 @@ export default function CaliforniaLandingPage() {
                 </a>
               </div>
               {!CALIFORNIA_SIGNUP_OPEN && (
-                <p className="mt-4 text-sm font-medium text-accent-light">Opening soon. Join the waitlist and we&apos;ll email you the day sign-up opens.</p>
+                <p className="mt-4 text-sm font-medium text-accent-light">Opening soon to a small group of firms. Reserve a pilot spot and we&apos;ll set up your firm and help with your first filing.</p>
               )}
               <p className="mt-3 text-sm text-white/60">
                 Card required. Cancel any time. Los Angeles civil isn&apos;t covered.{" "}

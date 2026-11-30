@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { escapeHtml } from "@/lib/escapeHtml";
-import { CA_COUNTIES, CA_PRACTICES, CA_VOLUMES } from "@/lib/californiaWaitlist";
+import { CA_COUNTIES, CA_PRACTICES, CA_VOLUMES, isQualified } from "@/lib/californiaWaitlist";
 import { mailTransport, TEAM_CC, TEAM_TO } from "@/lib/mailer";
 
 // The California waitlist (/signup/california before California sign-up opens): each entry is
@@ -10,6 +10,10 @@ import { mailTransport, TEAM_CC, TEAM_TO } from "@/lib/mailer";
 const text = (v: unknown, max = 120) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 const oneOf = <T extends readonly string[]>(list: T, v: unknown) => (list as readonly string[]).includes(text(v)) ? text(v) : "";
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const lead = (qualified: boolean) =>
+  qualified
+    ? "Qualified: 10+ filings a month. Call them within one business day to set up their firm."
+    : "Fewer than 10 filings a month (or not sure). Invite them the day California sign-up opens.";
 
 export async function POST(req: NextRequest) {
   let b: Record<string, unknown>;
@@ -33,6 +37,10 @@ export async function POST(req: NextRequest) {
   const firm = text(b.firm, 120);
   const practice = oneOf(CA_PRACTICES, b.practice);
   const filings = oneOf(CA_VOLUMES, b.filings);
+  if (!filings) {
+    return NextResponse.json({ error: "Please choose about how many filings you make a month." }, { status: 400 });
+  }
+  const qualified = isQualified(filings);
   const attorneys = /^\d{1,4}$/.test(text(b.attorneys)) ? text(b.attorneys) : "";
 
   const src = (b.source && typeof b.source === "object" ? b.source : {}) as Record<string, unknown>;
@@ -62,11 +70,11 @@ export async function POST(req: NextRequest) {
       to: TEAM_TO,
       cc: TEAM_CC,
       replyTo: email,
-      subject: `[Courtpath California waitlist] ${firstName} ${lastName}, ${county}${filings ? `, ${filings} filings/month` : ""}`,
-      text: ["New California waitlist entry. Invite them the day California sign-up opens.", "", ...rows.map(([k, v]) => `${k}: ${v}`)].join("\n"),
+      subject: `[Courtpath California pilot]${qualified ? " QUALIFIED:" : ""} ${firstName} ${lastName}, ${county}, ${filings} filings/month`,
+      text: [lead(qualified), "", ...rows.map(([k, v]) => `${k}: ${v}`)].join("\n"),
       html: `
-        <h2>New California waitlist entry</h2>
-        <p>Invite them the day California sign-up opens.</p>
+        <h2>New California pilot request${qualified ? " (qualified)" : ""}</h2>
+        <p>${escapeHtml(lead(qualified))}</p>
         <table style="border-collapse:collapse;width:100%;max-width:600px;">
           ${rows.map(([k, v]) => `<tr><td style="padding:6px 8px;font-weight:bold;white-space:pre;">${escapeHtml(k)}</td><td style="padding:6px 8px;">${escapeHtml(v)}</td></tr>`).join("")}
         </table>

@@ -22,7 +22,7 @@ declare global {
 //   signup_step     signup moved on to a step      { plan, step }
 //   begin_checkout  signup sent on to Stripe       { plan }
 //   generate_lead   contact form submitted         { subject }
-//   join_waitlist   California waitlist sent       { plan, county }  (mark it a key event in GA4)
+//   join_waitlist   California pilot spot request  { plan, qualified }  (mark it a key event in GA4)
 //   phone_click     any tel: link tapped           { location }
 //   cta_click       landing-page call to action    { page, position }
 export function track(event: string, params: EventParams = {}) {
