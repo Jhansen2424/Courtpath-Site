@@ -5,6 +5,7 @@ import { CONTACT, SITE_NAME, SITE_URL } from "@/lib/site";
 import { ADS_ID } from "@/lib/ads";
 import { GA4_ID } from "@/lib/analytics";
 import CookieConsent from "@/components/CookieConsent";
+import FirstTouch from "@/components/FirstTouch";
 import { CONSENT_KEY } from "@/lib/consent";
 import { SITE_DEMO } from "@/lib/plans";
 
@@ -64,6 +65,8 @@ export default function RootLayout({
           </div>
         )}
         <CookieConsent />
+        {/* keeps the campaign tags of a visitor's first visit, on every landing page (lib/firstTouch.ts) */}
+        <FirstTouch />
         {/* Google tag — site-wide so ad-click gclids are captured on every
             possible landing page. Consent Mode defaults come first: declined
             (CookieConsent) or Global Privacy Control means no ad cookies. Ads conversions live in lib/ads.ts; GA4

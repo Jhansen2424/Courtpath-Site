@@ -8,6 +8,7 @@ import PhoneLink from "@/components/PhoneLink";
 import WaitlistForm from "@/components/california/WaitlistForm";
 import { APP_LOGIN_URL, CONTACT } from "@/lib/site";
 import { track } from "@/lib/analytics";
+import { readFirstTouch } from "@/lib/firstTouch";
 import {
   BAR_STATES, BASIC_FILINGS, CALIFORNIA_SIGNUP_OPEN, CA_RATE, FIRM_RATE, LEGACY_PLANS, PLANS, SITE_DEMO, billingKeyFor, formatDate,
   freeUntil, isPublicPlan, type BarState, type PublicPlan,
@@ -214,7 +215,11 @@ export default function SignupPage({ params }: { params: Promise<{ plan: string 
       const res = await fetch("/api/checkout", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...form, attorneyCount: active === "firm" ? String(attorneys) : ca ? String(caAttorneys) : "1", plan: billingKey }),
+        body: JSON.stringify({
+          ...form, attorneyCount: active === "firm" ? String(attorneys) : ca ? String(caAttorneys) : "1", plan: billingKey,
+          // the ad or campaign that first brought this visitor (lib/firstTouch.ts)
+          source: readFirstTouch(),
+        }),
       });
       const data = await res.json();
       if (!res.ok) {

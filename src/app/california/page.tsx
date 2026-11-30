@@ -4,8 +4,7 @@ import { Source_Serif_4 } from "next/font/google";
 import PhoneLink from "@/components/PhoneLink";
 import PrivacyChoicesLink from "@/components/PrivacyChoicesLink";
 import CaliforniaSavings from "@/components/CaliforniaSavings";
-import FirstTouch from "@/components/FirstTouch";
-import { CALIFORNIA_SIGNUP_OPEN, CA_CTA, CA_CTA_SHORT, CA_RATE, FREE_DAYS } from "@/lib/plans";
+import { CALIFORNIA_SIGNUP_OPEN, CA_CTA, CA_CTA_SHORT, CA_LAUNCH_COURTS, CA_RATE, FREE_DAYS } from "@/lib/plans";
 import { APP_LOGIN_URL, CONTACT, UTAH_EFSP_LIST_URL, pageMetadata } from "@/lib/site";
 
 // California ad landing page: where paid traffic lands. It sells the switch (no provider fee on each
@@ -83,8 +82,8 @@ const FAQ: { q: string; a: React.ReactNode }[] = [
     q: "Which courts?",
     a: (
       <>
-        California superior courts on eFileCA. Los Angeles civil uses a different system and isn&apos;t covered. Ask about your county at{" "}
-        <a href={`mailto:${CONTACT.email}`} className={link}>{CONTACT.email}</a>.
+        At launch, the {CA_LAUNCH_COURTS} superior courts, on eFileCA. Los Angeles civil uses a different system. More counties
+        follow: reserve a spot and tell us yours, or email <a href={`mailto:${CONTACT.email}`} className={link}>{CONTACT.email}</a>.
       </>
     ),
   },
@@ -106,7 +105,6 @@ const FAQ: { q: string; a: React.ReactNode }[] = [
 export default function CaliforniaLandingPage() {
   return (
     <>
-      <FirstTouch />
       {/* Stays on screen, so the button is always one tap away on a long phone page. */}
       <header className="sticky top-0 z-40 border-b border-slate-200 bg-white">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
@@ -149,7 +147,7 @@ export default function CaliforniaLandingPage() {
                 <p className="mt-4 text-sm font-medium text-accent-light">Opening soon to a small group of firms. Reserve a pilot spot and we&apos;ll set up your firm and help with your first filing.</p>
               )}
               <p className="mt-3 text-sm text-white/60">
-                Card required. Cancel any time. Los Angeles civil isn&apos;t covered.{" "}
+                Card required. Cancel any time. Five counties at launch.{" "}
                 <a href={`${PRICING}#courts`} className="underline decoration-white/30 underline-offset-2 hover:decoration-white">Courts</a>
               </p>
             </div>

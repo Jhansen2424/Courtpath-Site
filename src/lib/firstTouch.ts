@@ -37,6 +37,34 @@ export function rememberFirstTouch() {
   }
 }
 
+/**
+ * A first touch sent with a signup, as Stripe customer metadata (server side). Only the known tags,
+ * trimmed; anything else is dropped. Stripe allows 500 characters a value.
+ */
+export function firstTouchMetadata(v: unknown): Record<string, string> {
+  const src = (v && typeof v === "object" ? v : {}) as Record<string, unknown>;
+  const out: Record<string, string> = {};
+  const keep = (key: string, from: string) => {
+    const s = typeof src[from] === "string" ? (src[from] as string).trim().slice(0, 200) : "";
+    if (s) out[key] = s;
+  };
+  keep("src_source", "utm_source");
+  keep("src_medium", "utm_medium");
+  keep("src_campaign", "utm_campaign");
+  keep("src_term", "utm_term");
+  keep("src_content", "utm_content");
+  keep("gclid", "gclid");
+  keep("landing", "landing");
+  keep("first_visit", "at");
+  return out;
+}
+
+/** "google / cpc / ca_search", "Google Ads" (a click id alone) or "" from that metadata. */
+export function describeFirstTouch(m: Record<string, string | undefined>): string {
+  const tags = [m.src_source, m.src_medium, m.src_campaign].filter(Boolean).join(" / ");
+  return tags || (m.gclid ? "Google Ads" : "");
+}
+
 /** The kept first touch, or {} if there is none. */
 export function readFirstTouch(): FirstTouch {
   if (typeof window === "undefined") return {};

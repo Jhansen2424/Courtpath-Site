@@ -2,6 +2,7 @@ import type Stripe from "stripe";
 import { APP_PLAN, openPassword, PLAN_BILLING, type FinishResult } from "@/lib/billing";
 import { escapeHtml } from "@/lib/escapeHtml";
 import { mailTransport as transporter } from "@/lib/mailer";
+import { describeFirstTouch } from "@/lib/firstTouch";
 
 /** Tell joshua@webaholics.co (cc adam@webaholics.ai) what happened to a signup or card, in the same shape as before payments. */
 export async function sendSignupEmail(r: FinishResult, customer: Stripe.Customer, detail?: string) {
@@ -34,6 +35,9 @@ export async function sendSignupEmail(r: FinishResult, customer: Stripe.Customer
     ["ZIP", m.zip ?? ""],
     ["Team Name", m.teamName ?? ""],
     ["Attorney Count", m.attorneyCount ?? ""],
+    ["First came from", describeFirstTouch(m) || "Direct or unknown"],
+    ["Campaign keyword", m.src_term ?? ""],
+    ["Landing page", m.landing ?? ""],
   ];
   const kindWord = r.kind === "card" ? "Card added" : "Signup";
   await transporter().sendMail({

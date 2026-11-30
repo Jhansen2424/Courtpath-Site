@@ -6,8 +6,7 @@ import PrivacyChoicesLink from "@/components/PrivacyChoicesLink";
 import CaliforniaSavings from "@/components/CaliforniaSavings";
 import FeeSheet from "@/components/california/FeeSheet";
 import CaseCostSheet from "@/components/california/CaseCostSheet";
-import FirstTouch from "@/components/FirstTouch";
-import { CALIFORNIA_SIGNUP_OPEN, CA_CTA, CA_CTA_SHORT, CA_RATE, FREE_DAYS } from "@/lib/plans";
+import { CALIFORNIA_SIGNUP_OPEN, CA_CTA, CA_CTA_SHORT, CA_LAUNCH_COURTS, CA_RATE, FREE_DAYS } from "@/lib/plans";
 import { APP_LOGIN_URL, CONTACT, UTAH_EFSP_LIST_URL, pageMetadata } from "@/lib/site";
 
 // California pricing and FAQ: the detailed reference the ad landing page (/california) links to. Public on
@@ -45,7 +44,7 @@ const terms = `No subscription charge for ${FREE_DAYS} days, then $${CA_RATE} pe
 const link = "font-medium text-primary underline underline-offset-2";
 
 const INCLUDED = [
-  "Unlimited filings in California superior courts on eFileCA",
+  "Unlimited filings in the covered superior courts on eFileCA",
   "Electronic service included where permitted",
   "Paralegals and staff file for you at no extra cost",
   "The monthly Costs by case report",
@@ -58,9 +57,9 @@ const FAQ: { q: string; a: React.ReactNode; id?: string }[] = [
     id: "courts",
     a: (
       <>
-        Superior courts that use Tyler&apos;s eFileCA system. Los Angeles civil isn&apos;t covered: it uses a different e-filing system.
-        We&apos;re confirming the court list with Tyler ahead of launch; email <a href={`mailto:${CONTACT.email}`} className={link}>{CONTACT.email}</a> to
-        ask about your county.
+        At launch, the {CA_LAUNCH_COURTS} superior courts, on Tyler&apos;s eFileCA system. Los Angeles civil uses a different
+        e-filing system. More eFileCA counties follow: <a href="/signup/california" className={link}>reserve a spot</a> and tell us yours, or
+        email <a href={`mailto:${CONTACT.email}`} className={link}>{CONTACT.email}</a>.
       </>
     ),
   },
@@ -124,7 +123,6 @@ function Check({ className = "text-accent" }: { className?: string }) {
 export default function CaliforniaPage() {
   return (
     <>
-      <FirstTouch />
       {/* A focused header: this page signs up California attorneys, so no Utah plans or menus. */}
       <header className="border-b border-slate-200 bg-white">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">

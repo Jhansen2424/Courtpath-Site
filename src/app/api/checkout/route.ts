@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { getStripe } from "@/lib/stripe";
 import { PLAN_BILLING, isPlan, priceFor, quantityFor, sealPassword, trialEnd, accountExists } from "@/lib/billing";
 import { CALIFORNIA_SIGNUP_OPEN, SITE_DEMO, formatDate } from "@/lib/plans";
+import { firstTouchMetadata } from "@/lib/firstTouch";
 
 /**
  * Signup: check the form, then send the attorney to Stripe Checkout to put a card on file.
@@ -68,6 +69,8 @@ export async function POST(request: NextRequest) {
     const metadata: Record<string, string> = {
       courtpath: "signup", plan, pw: sealPassword(password), attorneyCount, freeUntil: new Date(end * 1000).toISOString(),
       ...Object.fromEntries(Object.entries(f).filter(([k, v]) => v && k !== "email")),
+      // The campaign that first brought this visitor (lib/firstTouch.ts), for the signup email and reporting.
+      ...firstTouchMetadata(b.source),
     };
     const customer = await stripe.customers.create({
       email: f.email,

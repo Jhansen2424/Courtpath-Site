@@ -31,6 +31,13 @@ export const freeUntil = (now = Date.now()) => new Date(now + FREE_DAYS * 24 * 3
 export const CA_RATE = 175;
 
 /**
+ * The superior courts Courtpath files in when California opens: the app's CA_EFM_COURTS on production
+ * (losangeles, sandiego, sanbernardino, santaclara, orange). Change both together. On Tyler's eFileCA,
+ * Orange is family law only, and Los Angeles civil uses a different e-filing system.
+ */
+export const CA_LAUNCH_COURTS = "Los Angeles (all but civil), Orange (family law), San Bernardino, San Diego and Santa Clara";
+
+/**
  * California sign-up is built but switched off on courtpath.com until Courtpath files in California
  * courts for real (Tyler's California production); until then its link reserves a California pilot spot. The two
  * California pages (/california, /california/pricing) are public but unlisted and not indexed, so the
