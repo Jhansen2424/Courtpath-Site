@@ -12,8 +12,12 @@ export async function POST(req: NextRequest) {
 
     // Bots: the hidden "website" field people never see is filled in, or the form was sent within
     // seconds of the page opening. They get a normal answer and no email (as api/california-waitlist).
+    // A message with no timing at all is let through: a page opened before this check shipped doesn't
+    // send one, and losing a real person's message is worse than letting an odd bot through.
     const honeypot = typeof body.website === "string" && body.website.trim() !== "";
-    if (honeypot || !(Number(body.elapsedMs) >= MIN_FILL_MS)) {
+    const elapsed = body.elapsedMs === undefined || body.elapsedMs === null ? null : Number(body.elapsedMs);
+    const tooFast = elapsed !== null && !(elapsed >= MIN_FILL_MS);
+    if (honeypot || tooFast) {
       console.warn(`Contact form: ignored a likely bot (${honeypot ? "hidden field filled" : "sent too fast"})`);
       return NextResponse.json({ success: true });
     }
