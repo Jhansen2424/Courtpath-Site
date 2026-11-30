@@ -1,11 +1,22 @@
 import { NextRequest, NextResponse } from "next/server";
-import nodemailer from "nodemailer";
 import { escapeHtml } from "@/lib/escapeHtml";
+import { mailTransport } from "@/lib/mailer";
+
+// A real person takes longer than this to fill in the contact form (components/ContactForm.tsx).
+const MIN_FILL_MS = 3000;
 
 export async function POST(req: NextRequest) {
   try {
-    const { firstName, lastName, phone, email, subject, message } =
-      await req.json();
+    const body = await req.json();
+    const { firstName, lastName, phone, email, subject, message } = body;
+
+    // Bots: the hidden "website" field people never see is filled in, or the form was sent within
+    // seconds of the page opening. They get a normal answer and no email (as api/california-waitlist).
+    const honeypot = typeof body.website === "string" && body.website.trim() !== "";
+    if (honeypot || !(Number(body.elapsedMs) >= MIN_FILL_MS)) {
+      console.warn(`Contact form: ignored a likely bot (${honeypot ? "hidden field filled" : "sent too fast"})`);
+      return NextResponse.json({ success: true });
+    }
 
     // Validate required fields
     if (!firstName || !email || !message) {
@@ -15,19 +26,11 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const transporter = nodemailer.createTransport({
-      service: "gmail",
-      auth: {
-        user: process.env.MAILER_AUTH_USER,
-        pass: process.env.MAILER_AUTH_PASS,
-      },
-    });
-
     const subjectLine = subject
       ? `[Courtpath Contact] ${subject} — ${firstName} ${lastName}`
       : `[Courtpath Contact] New message from ${firstName} ${lastName}`;
 
-    await transporter.sendMail({
+    await mailTransport().sendMail({
       from: `"Courtpath Website" <${process.env.MAILER_AUTH_USER}>`,
       to: "joshua@webaholics.co",
       cc: "adam@webaholics.ai",

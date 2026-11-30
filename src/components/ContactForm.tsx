@@ -26,6 +26,12 @@ export default function ContactForm() {
     return () => observer.disconnect();
   }, []);
 
+  // When the form appeared: api/contact ignores a form sent within seconds of that (people can't type that fast).
+  const shownAt = useRef(0);
+  useEffect(() => {
+    shownAt.current = Date.now();
+  }, []);
+
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setStatus("sending");
@@ -39,6 +45,8 @@ export default function ContactForm() {
       email: (form.elements.namedItem("email") as HTMLInputElement).value,
       subject: (form.elements.namedItem("subject") as HTMLSelectElement).value,
       message: (form.elements.namedItem("message") as HTMLTextAreaElement).value,
+      website: (form.elements.namedItem("website") as HTMLInputElement).value,
+      elapsedMs: Date.now() - shownAt.current,
     };
 
     try {
@@ -267,15 +275,10 @@ export default function ContactForm() {
                     />
                   </div>
 
-                  {/* reCAPTCHA placeholder */}
-                  <div className="flex items-center justify-center p-4 border-2 border-dashed border-gray-300 rounded-lg bg-gray-50">
-                    <div className="flex items-center gap-3">
-                      <div className="w-6 h-6 border-2 border-gray-400 rounded"></div>
-                      <span className="text-sm text-gray-600">I'm not a robot</span>
-                      <svg className="w-8 h-8 text-gray-400" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
-                      </svg>
-                    </div>
+                  {/* Hidden from people; bots fill it in (api/contact ignores those). */}
+                  <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+                    <label htmlFor="contact-website">Website</label>
+                    <input type="text" id="contact-website" name="website" tabIndex={-1} autoComplete="off" />
                   </div>
 
                   {/* Status messages */}
