@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import PhoneLink from "@/components/PhoneLink";
+import WaitlistForm from "@/components/california/WaitlistForm";
 import { APP_LOGIN_URL, CONTACT } from "@/lib/site";
 import { track } from "@/lib/analytics";
 import {
@@ -138,18 +139,22 @@ export default function SignupPage({ params }: { params: Promise<{ plan: string 
     );
   }
 
-  // California's link before California sign-up is switched on: say when it opens instead of the form.
+  // California's link before California sign-up is switched on: the waitlist instead of the form.
   if (plan === "california" && !CALIFORNIA_SIGNUP_OPEN) {
     return (
       <main id="main-content">
         <SignupHeader />
-        <section className="min-h-[60vh] flex items-center justify-center bg-gradient-to-b from-white to-gray-50 px-4">
-          <div className="max-w-lg text-center">
+        <section className="min-h-[60vh] flex items-center justify-center bg-gradient-to-b from-white to-gray-50 px-4 py-12">
+          <div className="w-full max-w-xl text-center">
             <h1 className="text-3xl font-bold text-gray-900 mb-4">California is coming</h1>
-            <p className="text-gray-600 mb-6">
-              Courtpath is getting ready to file in California&apos;s Tyler (eFileCA) courts. California sign-up opens when we start filing there:
-              ${CA_RATE} per attorney a month, unlimited filings, first month free.
+            <p className="text-gray-600 mb-8">
+              Courtpath is getting ready to file in California&apos;s Tyler (eFileCA) courts:
+              ${CA_RATE} per attorney a month, unlimited filings, first month free. Join the waitlist and we&apos;ll email you the
+              day sign-up opens.
             </p>
+            <div className="mb-8">
+              <WaitlistForm />
+            </div>
             <p className="text-gray-600 mb-8">
               Questions? Call <a href={`tel:${CONTACT.phoneE164}`} className="text-accent-text underline">{CONTACT.phoneDisplay}</a> or email{" "}
               <a href={`mailto:${CONTACT.email}`} className="text-accent-text underline">{CONTACT.email}</a>.

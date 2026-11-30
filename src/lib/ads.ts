@@ -12,6 +12,11 @@ export const ADS_SIGNUP_SEND_TO = "AW-18509546692/yAV_CMWRz5odEMSJhfpE";
 // "Phone Click - Website" conversion action (secondary) — fires on tel: links.
 export const ADS_PHONE_SEND_TO = "AW-18509546692/wcXBCPr_15odEMSJhfpE";
 
+// "California Waitlist" conversion action — fires when the California waitlist form is sent (before
+// California sign-up opens). Create the action in Google Ads, then set its send_to ("AW-…/label") as
+// NEXT_PUBLIC_ADS_CA_WAITLIST_SEND_TO and redeploy. Unset, nothing is sent to Google Ads.
+export const ADS_CA_WAITLIST_SEND_TO = process.env.NEXT_PUBLIC_ADS_CA_WAITLIST_SEND_TO || "";
+
 declare global {
   interface Window {
     dataLayer?: unknown[];

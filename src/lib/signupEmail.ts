@@ -1,18 +1,7 @@
-import nodemailer from "nodemailer";
 import type Stripe from "stripe";
 import { APP_PLAN, openPassword, PLAN_BILLING, type FinishResult } from "@/lib/billing";
 import { escapeHtml } from "@/lib/escapeHtml";
-
-type Mail = { from: string; to: string; cc?: string; replyTo?: string; subject: string; text: string; html: string };
-
-/** Gmail in production. Local testing without mail settings writes the message to the server log instead. */
-const transporter = () => {
-  if (!process.env.MAILER_AUTH_USER && process.env.NODE_ENV !== "production") {
-    return { sendMail: async (m: Mail) => { console.log(`[mail not sent: no MAILER_AUTH_USER] to=${m.to}${m.cc ? ` cc=${m.cc}` : ""} subject=${m.subject}
-${m.text}`); return {}; } };
-  }
-  return nodemailer.createTransport({ service: "gmail", auth: { user: process.env.MAILER_AUTH_USER, pass: process.env.MAILER_AUTH_PASS } });
-};
+import { mailTransport as transporter } from "@/lib/mailer";
 
 /** Tell joshua@webaholics.co (cc adam@webaholics.ai) what happened to a signup or card, in the same shape as before payments. */
 export async function sendSignupEmail(r: FinishResult, customer: Stripe.Customer, detail?: string) {

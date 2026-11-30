@@ -32,12 +32,19 @@ export const CA_RATE = 175;
 
 /**
  * California sign-up is built but switched off on courtpath.com until Courtpath files in California
- * courts for real (Tyler's California production); its link says "California is coming". The two
+ * courts for real (Tyler's California production); until then its link is the California waitlist. The two
  * California pages (/california, /california/pricing) are public but unlisted and not indexed, so the
  * team can review them. Preview deployments have sign-up on (next.config.ts). Go-live: create the Stripe price, set
  * STRIPE_PRICE_CALIFORNIA, set NEXT_PUBLIC_CALIFORNIA_SIGNUP=1 and redeploy (fixed at build time).
  */
 export const CALIFORNIA_SIGNUP_OPEN = process.env.NEXT_PUBLIC_CALIFORNIA_SIGNUP === "1";
+
+/**
+ * The California pages' main button. Until sign-up opens, /signup/california is the waitlist, so the
+ * button says so: ads may send people to these pages before Courtpath files in California.
+ */
+export const CA_CTA = CALIFORNIA_SIGNUP_OPEN ? "Start your free month" : "Join the waitlist";
+export const CA_CTA_SHORT = CALIFORNIA_SIGNUP_OPEN ? "Start free" : "Join waitlist";
 
 /**
  * A preview copy of the site (next.config.ts): it says so, and sign-up stops before the card

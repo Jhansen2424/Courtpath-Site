@@ -4,7 +4,8 @@ import { Source_Serif_4 } from "next/font/google";
 import PhoneLink from "@/components/PhoneLink";
 import PrivacyChoicesLink from "@/components/PrivacyChoicesLink";
 import CaliforniaSavings from "@/components/CaliforniaSavings";
-import { CA_RATE, FREE_DAYS } from "@/lib/plans";
+import FirstTouch from "@/components/FirstTouch";
+import { CALIFORNIA_SIGNUP_OPEN, CA_CTA, CA_CTA_SHORT, CA_RATE, FREE_DAYS } from "@/lib/plans";
 import { APP_LOGIN_URL, CONTACT, UTAH_EFSP_LIST_URL, pageMetadata } from "@/lib/site";
 
 // California ad landing page: where paid traffic lands. It sells the switch (no provider fee on each
@@ -105,6 +106,7 @@ const FAQ: { q: string; a: React.ReactNode }[] = [
 export default function CaliforniaLandingPage() {
   return (
     <>
+      <FirstTouch />
       {/* Stays on screen, so the button is always one tap away on a long phone page. */}
       <header className="sticky top-0 z-40 border-b border-slate-200 bg-white">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
@@ -117,8 +119,8 @@ export default function CaliforniaLandingPage() {
             </PhoneLink>
             <a href={APP_LOGIN_URL} className="text-slate-600 hover:text-primary">Log in</a>
             <a href={SIGNUP} className="rounded-md bg-accent px-3.5 py-2 font-semibold text-primary-dark hover:bg-accent-light">
-              <span className="sm:hidden">Start free</span>
-              <span className="hidden sm:inline">Start your free month</span>
+              <span className="sm:hidden">{CA_CTA_SHORT}</span>
+              <span className="hidden sm:inline">{CA_CTA}</span>
             </a>
           </nav>
         </div>
@@ -138,11 +140,14 @@ export default function CaliforniaLandingPage() {
                 Unlimited filings, {nowrap("e-service")} where permitted, and staff at no extra cost. Court, Tyler and card fees at cost.
               </p>
               <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
-                <a href={SIGNUP} className={buttonOnNavy}>Start your free month</a>
+                <a href={SIGNUP} className={buttonOnNavy}>{CA_CTA}</a>
                 <a href={PRICING} className="text-sm font-medium text-white underline decoration-white/40 underline-offset-4 hover:decoration-white">
                   See pricing and fees
                 </a>
               </div>
+              {!CALIFORNIA_SIGNUP_OPEN && (
+                <p className="mt-4 text-sm font-medium text-accent-light">Opening soon. Join the waitlist and we&apos;ll email you the day sign-up opens.</p>
+              )}
               <p className="mt-3 text-sm text-white/60">
                 Card required. Cancel any time. Los Angeles civil isn&apos;t covered.{" "}
                 <a href={`${PRICING}#courts`} className="underline decoration-white/30 underline-offset-2 hover:decoration-white">Courts</a>
@@ -250,7 +255,7 @@ export default function CaliforniaLandingPage() {
               <p className="mt-3 max-w-xl text-white/70">Then ${CA_RATE} per attorney a month. Card required; cancel any time.</p>
             </div>
             <div className="mt-8 shrink-0 lg:mt-0 lg:text-right">
-              <a href={SIGNUP} className={buttonOnNavy}>Start your free month</a>
+              <a href={SIGNUP} className={buttonOnNavy}>{CA_CTA}</a>
               <p className="mt-3 text-sm text-white/70">
                 Questions?{" "}
                 <PhoneLink href={`tel:${CONTACT.phoneE164}`} location="lp-california" className="text-white underline decoration-white/30 underline-offset-2">{CONTACT.phoneDisplay}</PhoneLink>

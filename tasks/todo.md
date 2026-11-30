@@ -50,3 +50,21 @@ From the Oct 2, 2026 SEO audit of courtpath.com.
 - [x] Attorney review (Oct 2026): "all correct." Requested change applied: post 2 now leads with represented (e-filing serves counsel, no further service) vs. self-represented (no e-filing access; serve another way and include a certificate of service); post 1 Step 7 says the same
 - [ ] Reviewer's name for the "Reviewed by" byline (`reviewedBy`), then publish per the steps above
 - [ ] Core page /utah-efiling (the plan's hub); posts should link to it once it exists
+
+# California waitlist for pre-launch ads (branch: feat/california-waitlist)
+
+## Done in this branch
+- [x] /signup/california shows a waitlist form while California sign-up is off (name, work email, firm, attorneys, phone, county, practice, filings a month)
+- [x] api/california-waitlist emails each entry to the team with the campaign that first brought the visitor; honeypot field for bots; nothing stored, nothing sent to the visitor
+- [x] First-touch campaign tags (utm_*, gclid, landing page) kept in localStorage on the California pages (lib/firstTouch.ts)
+- [x] California page buttons say "Join the waitlist" until sign-up opens (CA_CTA in lib/plans.ts); /california hero says "Opening soon"
+- [x] GA4 event join_waitlist; Google Ads conversion fires once NEXT_PUBLIC_ADS_CA_WAITLIST_SEND_TO is set
+- [x] Mail helper moved to lib/mailer.ts (shared by signup emails and the waitlist)
+
+## Needs a decision or access (not code)
+- [ ] Google Ads: create the "California Waitlist" conversion action, set NEXT_PUBLIC_ADS_CA_WAITLIST_SEND_TO on Vercel, redeploy
+- [ ] GA4: mark join_waitlist as a key event
+- [ ] Who gets waitlist entries besides joshua@ / adam@ (Devin? Jake?): TEAM_TO / TEAM_CC in lib/mailer.ts
+
+## Review
+- tsc and next build pass. Locally (next dev): an ad URL with utm tags + gclid is kept; the form posts, the entry email (logged locally) shows "First came from: google / cpc / ca_prelaunch"; honeypot entries send nothing; bad county or email is refused; typed HTML is escaped in the email.

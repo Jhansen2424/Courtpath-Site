@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { CA_RATE } from "@/lib/plans";
+import { CA_CTA, CA_RATE } from "@/lib/plans";
 
 const money = (n: number) => `$${n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 /** Whole dollars, rounded down, so a saving is never overstated. */
@@ -136,7 +136,7 @@ export default function CaliforniaSavings({ signupHref }: { signupHref: string }
         </div>
         <div className="mt-7">
           <a href={signupHref} className="inline-block rounded-md bg-accent px-6 py-3 font-semibold text-primary-dark hover:bg-accent-light focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-primary-dark">
-            Start your free month
+            {CA_CTA}
           </a>
         </div>
       </div>

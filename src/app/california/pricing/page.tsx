@@ -6,7 +6,8 @@ import PrivacyChoicesLink from "@/components/PrivacyChoicesLink";
 import CaliforniaSavings from "@/components/CaliforniaSavings";
 import FeeSheet from "@/components/california/FeeSheet";
 import CaseCostSheet from "@/components/california/CaseCostSheet";
-import { CALIFORNIA_SIGNUP_OPEN, CA_RATE, FREE_DAYS } from "@/lib/plans";
+import FirstTouch from "@/components/FirstTouch";
+import { CALIFORNIA_SIGNUP_OPEN, CA_CTA, CA_CTA_SHORT, CA_RATE, FREE_DAYS } from "@/lib/plans";
 import { APP_LOGIN_URL, CONTACT, UTAH_EFSP_LIST_URL, pageMetadata } from "@/lib/site";
 
 // California pricing and FAQ: the detailed reference the ad landing page (/california) links to. Public on
@@ -123,6 +124,7 @@ function Check({ className = "text-accent" }: { className?: string }) {
 export default function CaliforniaPage() {
   return (
     <>
+      <FirstTouch />
       {/* A focused header: this page signs up California attorneys, so no Utah plans or menus. */}
       <header className="border-b border-slate-200 bg-white">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
@@ -132,8 +134,8 @@ export default function CaliforniaPage() {
           <nav aria-label="Account" className="flex items-center gap-4 sm:gap-6 text-sm">
             <a href={APP_LOGIN_URL} className="text-slate-600 hover:text-primary">Log in</a>
             <a href={SIGNUP} className="rounded-md bg-accent px-3.5 py-2 font-semibold text-primary-dark hover:bg-accent-light">
-              <span className="sm:hidden">Start free</span>
-              <span className="hidden sm:inline">Start your free month</span>
+              <span className="sm:hidden">{CA_CTA_SHORT}</span>
+              <span className="hidden sm:inline">{CA_CTA}</span>
             </a>
           </nav>
         </div>
@@ -158,7 +160,7 @@ export default function CaliforniaPage() {
                 <li className="flex gap-3"><Check />A monthly Costs by case report for client billing</li>
               </ul>
               <div className="mt-8">
-                <a href={SIGNUP} className={buttonOnNavy}>Start your free month</a>
+                <a href={SIGNUP} className={buttonOnNavy}>{CA_CTA}</a>
                 <p className="mt-3 max-w-md text-sm text-white/60">{terms}</p>
               </div>
               <p className="mt-8 border-t border-white/15 pt-5 text-sm text-white/70">
@@ -207,7 +209,7 @@ export default function CaliforniaPage() {
                 <p className="font-semibold text-slate-900">California Unlimited</p>
                 <p className="mt-3 text-slate-900"><span className="text-4xl font-semibold tabular-nums">${CA_RATE}</span> per attorney a month</p>
                 <p className="mt-1 text-sm text-slate-600">First {FREE_DAYS} days free. Card required.</p>
-                <a href={SIGNUP} className={`${buttonOnWhite} mt-6`}>Start your free month</a>
+                <a href={SIGNUP} className={`${buttonOnWhite} mt-6`}>{CA_CTA}</a>
               </div>
               <div className="grid gap-8 p-7 sm:grid-cols-2 sm:p-8">
                 <div>
@@ -266,7 +268,7 @@ export default function CaliforniaPage() {
               <p className="mt-3 max-w-xl text-white/70">{terms}</p>
             </div>
             <div className="mt-8 shrink-0 lg:mt-0 lg:text-right">
-              <a href={SIGNUP} className={buttonOnNavy}>Start your free month</a>
+              <a href={SIGNUP} className={buttonOnNavy}>{CA_CTA}</a>
               <p className="mt-3 text-sm text-white/70">
                 Questions?{" "}
                 <PhoneLink href={`tel:${CONTACT.phoneE164}`} location="lp-california" className="text-white underline decoration-white/30 underline-offset-2">{CONTACT.phoneDisplay}</PhoneLink>{" "}
