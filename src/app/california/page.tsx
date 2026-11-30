@@ -109,7 +109,7 @@ export default function CaliforniaLandingPage() {
       <header className="sticky top-0 z-40 border-b border-slate-200 bg-white">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
           <Link href="/california" className="relative h-9 w-32 shrink-0" aria-label="Courtpath California">
-            <Image src="/images/courtlogo.png" alt="Courtpath" fill className="object-contain object-left" sizes="128px" priority />
+            <Image src="/images/courtpath-logo.svg" unoptimized alt="Courtpath" fill className="object-contain object-left" sizes="128px" priority />
           </Link>
           <nav aria-label="Account" className="flex items-center gap-4 sm:gap-6 text-sm">
             <PhoneLink href={`tel:${CONTACT.phoneE164}`} location="lp-california-header" className="hidden md:inline text-slate-600 hover:text-primary">

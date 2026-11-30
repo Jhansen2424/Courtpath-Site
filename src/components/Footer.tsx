@@ -25,7 +25,8 @@ export default function Footer() {
             <Link href="/" className="inline-block mb-8">
               <div className="relative w-64 h-20">
                 <Image
-                  src="/images/courtlogo.png"
+                  src="/images/courtpath-logo.svg"
+                  unoptimized
                   alt="Courtpath Incorporated"
                   fill
                   className="object-contain object-left"

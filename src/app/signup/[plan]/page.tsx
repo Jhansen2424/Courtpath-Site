@@ -69,7 +69,7 @@ function SignupHeader() {
     <header className="bg-white border-b border-gray-200">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
         <Link href="/" className="relative w-36 h-10 shrink-0" aria-label="Courtpath home">
-          <Image src="/images/courtlogo.png" alt="Courtpath" fill className="object-contain object-left" sizes="144px" priority />
+          <Image src="/images/courtpath-logo.svg" unoptimized alt="Courtpath" fill className="object-contain object-left" sizes="144px" priority />
         </Link>
         <div className="flex items-center gap-5 text-sm">
           <PhoneLink href={`tel:${CONTACT.phoneE164}`} location="signup" className="hidden sm:inline text-gray-500 hover:text-accent-text">

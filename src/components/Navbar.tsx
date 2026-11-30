@@ -35,7 +35,8 @@ export default function Navbar() {
           <Link href="/" className="flex items-center">
             <div className="relative w-48 h-16">
               <Image
-                src="/images/courtlogo.png"
+                src="/images/courtpath-logo.svg"
+                unoptimized
                 alt="Courtpath"
                 fill
                 className="object-contain object-left"
