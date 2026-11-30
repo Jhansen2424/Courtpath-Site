@@ -6,6 +6,7 @@ import { APP_LOGIN_URL } from "@/lib/site";
 import { ADS_SIGNUP_SEND_TO, reportConversion } from "@/lib/ads";
 import { track } from "@/lib/analytics";
 import { formatDate, freeUntil, nameForBillingKey } from "@/lib/plans";
+import { clearSignupDraft } from "@/lib/signupDraft";
 
 type Account = "ready" | "exists" | "linked" | "pending";
 
@@ -41,6 +42,8 @@ export default function CheckoutSuccessContent() {
         });
         const data = await res.json();
         if (!res.ok) { setErrorMsg(data.error || null); setStatus("error"); return; }
+        // Signed up: the sign-up form no longer needs to remember what was typed (lib/signupDraft.ts).
+        clearSignupDraft();
         setAccount(data.account);
         setKind(data.kind === "card" ? "card" : "signup");
         // Report the "Signup Complete" conversion once per signup, then drop ?plan= so a reload can't count it again.

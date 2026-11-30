@@ -9,6 +9,7 @@ import WaitlistForm from "@/components/california/WaitlistForm";
 import { APP_LOGIN_URL, CONTACT } from "@/lib/site";
 import { track } from "@/lib/analytics";
 import { readFirstTouch } from "@/lib/firstTouch";
+import { readSignupDraft, saveSignupDraft } from "@/lib/signupDraft";
 import {
   BAR_STATES, BASIC_FILINGS, CALIFORNIA_SIGNUP_OPEN, CA_RATE, FIRM_RATE, LEGACY_PLANS, PLANS, SITE_DEMO, billingKeyFor, formatDate,
   freeUntil, isPublicPlan, type BarState, type PublicPlan,
@@ -104,18 +105,41 @@ export default function SignupPage({ params }: { params: Promise<{ plan: string 
   const [error, setError] = useState<string | null>(null);
   // Fire signup_start once, on the first field the visitor touches.
   const started = useRef(false);
+  // The form is only saved once what this tab kept has been put back, so the empty start can't overwrite it.
+  const [draftLoaded, setDraftLoaded] = useState(false);
 
-  // Old plan links (/signup/silver) move to the plan that replaced them.
+  // Old plan links (/signup/silver, and Stripe's cancel link for those plans) move to the plan that replaced them.
   useEffect(() => {
-    if (legacy) router.replace(`/signup/${legacy.plan}${legacy.yearly ? "?billing=yearly" : ""}`);
+    if (!legacy) return;
+    const q = new URLSearchParams();
+    if (legacy.yearly) q.set("billing", "yearly");
+    if (new URLSearchParams(window.location.search).get("canceled")) q.set("canceled", "1");
+    const query = q.toString();
+    router.replace(`/signup/${legacy.plan}${query ? `?${query}` : ""}`);
   }, [legacy, router]);
 
   useEffect(() => {
     const q = new URL(window.location.href).searchParams;
     if (q.get("billing") === "yearly") setYearly(true);
+    // What was typed before "Change plan" or a cancelled checkout comes back, on any plan (never the password).
+    const { caAttorneyCount: keptCa, ...kept } = readSignupDraft();
+    setForm((f) => ({ ...f, ...kept }));
+    if (keptCa) setCaAttorneyCount(keptCa);
+    setDraftLoaded(true);
     // Back from Stripe without finishing: say so (nothing was charged and no account was made).
-    if (q.get("canceled")) setError("Checkout was cancelled, so no account was created. Fill this in again and add a card to finish signing up.");
+    if (q.get("canceled")) {
+      setError(
+        kept.firstName || kept.email
+          ? "Checkout was cancelled, so no account was created. Your details are still here: enter your password again and add a card to finish signing up."
+          : "Checkout was cancelled, so no account was created. Fill this in again and add a card to finish signing up.",
+      );
+    }
   }, []);
+
+  // Keep the form in this tab as it's typed (lib/signupDraft.ts drops the password).
+  useEffect(() => {
+    if (draftLoaded) saveSignupDraft({ ...form, caAttorneyCount });
+  }, [draftLoaded, form, caAttorneyCount]);
 
   // A new step, or an error, shows from the top of the form, not wherever the last button was.
   const cardRef = useRef<HTMLDivElement>(null);
