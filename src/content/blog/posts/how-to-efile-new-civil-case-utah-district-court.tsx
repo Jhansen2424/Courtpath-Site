@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Callout from "@/components/blog/Callout";
+import PostLink from "@/components/blog/PostLink";
 import type { PostMeta } from "../types";
 
 const RULES = "https://legacy.utcourts.gov/rules/view.php";
@@ -203,8 +204,9 @@ export default function Body() {
 
       <h2>Step 2: Enter the case information</h2>
       <p>
-        Your provider will ask for the court location, the case type, the claim amount, the
-        discovery tier and at least one plaintiff and one defendant. The tier comes from{" "}
+        Your provider will ask for the court location, the case type, the claim amount, the{" "}
+        <PostLink slug="utah-initial-disclosures-discovery-tiers">discovery tier</PostLink> and at
+        least one plaintiff and one defendant. The tier comes from{" "}
         <a href={`${RULES}?type=urcp&rule=26`}>URCP 26</a> and has to match the tier in your
         caption:
       </p>

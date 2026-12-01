@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Callout from "@/components/blog/Callout";
+import PostLink from "@/components/blog/PostLink";
 import type { PostMeta } from "../types";
 
 const RULES = "https://legacy.utcourts.gov/rules/view.php";
@@ -173,10 +174,11 @@ export default function Body() {
       <h2>Discovery: e-filing can’t serve it</h2>
       <p>
         Under <a href={`${RULES}?type=urcp&rule=26`}>URCP 26(f)</a>, unless a rule or court order
-        requires otherwise, you don’t file disclosures, discovery requests or discovery responses
-        with the court. You file only a certificate of service stating what was served and when.
-        Because the discovery itself never passes through the e-filing system, e-filing can’t serve
-        it.
+        requires otherwise, you don’t file{" "}
+        <PostLink slug="utah-initial-disclosures-discovery-tiers">disclosures</PostLink>, discovery
+        requests or discovery responses with the court. You file only a certificate of service
+        stating what was served and when. Because the discovery itself never passes through the
+        e-filing system, e-filing can’t serve it.
       </p>
       <p>
         Rule 5’s text doesn’t squarely address this. Email service under Rule 5(b)(3)(B) is tied to

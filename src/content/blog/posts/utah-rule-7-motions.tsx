@@ -91,7 +91,9 @@ export default function Body() {
       <p>
         Motions before a court commissioner follow{" "}
         <a href={`${RULES}?type=urcp&rule=101`}>Rule 101</a>. Requests to compel, for protective
-        orders, for extraordinary discovery or about subpoenas are not Rule 7 motions: they use a{" "}
+        orders, for{" "}
+        <PostLink slug="utah-initial-disclosures-discovery-tiers">extraordinary discovery</PostLink>{" "}
+        or about subpoenas are not Rule 7 motions: they use a{" "}
         <a href={`${RULES}?type=urcp&rule=37`}>Rule 37(a)</a> statement of discovery issues (four
         pages or 1,500 words as amended Nov. 1, 2026, with a meet-and-confer certification, a
         proportionality statement and a proposed order). Discovery sanctions motions still follow
