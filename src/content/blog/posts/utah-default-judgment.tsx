@@ -344,6 +344,16 @@ export default function Body() {
         all credits” language in 55(b)(1)(D) is where principal, payments, interest, and fees must
         reconcile with the complaint. Any amount that is not a sum certain goes to the judge.
       </p>
+      <p>
+        Collection cases filed on or after Jan. 1, 2027 that fit UCJA 6-701’s definition go to the
+        new{" "}
+        <PostLink slug="utah-debt-collection-housing-division">
+          Debt Collection and Housing Action Division
+        </PostLink>
+        , where commissioners can handle contested pretrial and post-judgment work. Once you have
+        the judgment, see <PostLink slug="utah-writ-of-garnishment">Utah writ of garnishment</PostLink>
+        .
+      </p>
 
       <h2>File defaults with Courtpath</h2>
       <p>

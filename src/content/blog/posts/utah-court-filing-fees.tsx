@@ -199,7 +199,8 @@ export default function Body() {
         The writ fee is charged “in addition to any fee for a complaint or petition.” If you are
         collecting on a default judgment, budget for both. See{" "}
         <PostLink slug="utah-default-judgment">Utah default judgment</PostLink> for the steps before
-        the writ.
+        the writ, and <PostLink slug="utah-writ-of-garnishment">Utah writ of garnishment</PostLink>{" "}
+        for the garnishment itself.
       </p>
 
       <h2>Small claims filing fees</h2>
