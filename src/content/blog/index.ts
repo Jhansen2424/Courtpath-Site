@@ -9,6 +9,8 @@ import * as defaultJudgment from "./posts/utah-default-judgment";
 import * as rule7Motions from "./posts/utah-rule-7-motions";
 import * as debtCollectionDivision from "./posts/utah-debt-collection-housing-division";
 import * as writOfGarnishment from "./posts/utah-writ-of-garnishment";
+import * as initialDisclosures from "./posts/utah-initial-disclosures-discovery-tiers";
+import * as criminalDiscovery from "./posts/utah-criminal-discovery-rule-16";
 
 const allPosts: Post[] = [
   newCivilCase,
@@ -21,6 +23,8 @@ const allPosts: Post[] = [
   rule7Motions,
   debtCollectionDivision,
   writOfGarnishment,
+  initialDisclosures,
+  criminalDiscovery,
 ].map((p) => ({ meta: p.meta, Body: p.default }));
 
 export function getPost(slug: string): Post | undefined {
