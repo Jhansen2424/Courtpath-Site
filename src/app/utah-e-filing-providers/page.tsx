@@ -25,7 +25,8 @@ type Provider = {
   name: string;
   certified: string;
   site: string;
-  source: string;
+  /** Where the facts on the card come from: the provider page(s) read on CHECKED. */
+  sources: string[];
   facts: { label: string; value: string }[];
   ours?: boolean;
 };
@@ -35,10 +36,14 @@ const PROVIDERS: Provider[] = [
     name: "eFlex (Utah State Bar)",
     certified: "May 2009",
     site: "https://efiling.utahbar.org/",
-    source: "https://efiling.utahbar.org/",
+    sources: ["https://www.tybera.com/support/utah-support/", "https://efiling.utahbar.org/"],
     facts: [
       { label: "Who runs it", value: "Tybera, in partnership with the Utah State Bar." },
-      { label: "Price", value: "A subscription. The amounts are not on its public website." },
+      {
+        label: "Price",
+        value:
+          "A subscription for unlimited filing: $26 a month, $71 a quarter or $270 a year, with quantity discounts on yearly subscriptions. Without one, $5 a filing.",
+      },
       { label: "Free trial", value: "30 days." },
       { label: "E-service", value: "Not stated on its public website." },
       { label: "Support", value: "Tybera's support line, Monday to Friday, 8 a.m. to 5 p.m. Mountain time." },
@@ -48,7 +53,7 @@ const PROVIDERS: Provider[] = [
     name: "Green Filing",
     certified: "September 2010",
     site: "https://www.greenfiling.com/utah/",
-    source: "https://www.greenfiling.com/utah/",
+    sources: ["https://www.greenfiling.com/utah/"],
     facts: [
       {
         label: "Price",
@@ -64,7 +69,7 @@ const PROVIDERS: Provider[] = [
     name: "Judicialink",
     certified: "November 2012",
     site: "https://www.judicialink.com/",
-    source: "https://www.judicialink.com/features",
+    sources: ["https://www.judicialink.com/features"],
     facts: [
       {
         label: "Price",
@@ -80,7 +85,7 @@ const PROVIDERS: Provider[] = [
     name: "Courtpath",
     certified: "December 2019",
     site: "/pricing",
-    source: "/pricing",
+    sources: ["/pricing"],
     ours: true,
     facts: [
       {
@@ -163,13 +168,21 @@ export default function UtahEfilingProvidersPage() {
                 </dl>
                 <p className="mt-6 text-sm">
                   {p.ours ? (
-                    <Link href={p.source} className={linkClass}>
+                    <Link href={p.sources[0]} className={linkClass}>
                       Courtpath plans and pricing
                     </Link>
                   ) : (
-                    <a href={p.source} target="_blank" rel="nofollow noopener noreferrer" className={linkClass}>
-                      Source: {new URL(p.source).hostname.replace(/^www\./, "")}
-                    </a>
+                    <>
+                      {p.sources.length > 1 ? "Sources: " : "Source: "}
+                      {p.sources.map((src, i) => (
+                        <span key={src}>
+                          {i > 0 && ", "}
+                          <a href={src} target="_blank" rel="nofollow noopener noreferrer" className={linkClass}>
+                            {new URL(src).hostname.replace(/^www\./, "")}
+                          </a>
+                        </span>
+                      ))}
+                    </>
                   )}
                 </p>
               </article>
