@@ -106,7 +106,8 @@ export default function Body() {
           <a href="https://www.utcourts.gov/en/self-help/legal-help/procedures/filing/efiling/providers.html">
             current list
           </a>
-          .
+          . We compare their prices and plans on{" "}
+          <Link href="/utah-e-filing-providers">Utah e-filing providers, compared</Link>.
         </li>
         <li>
           <strong>

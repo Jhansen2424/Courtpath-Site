@@ -54,6 +54,7 @@ const guides = [
   { href: "/blog/utah-rule-5-electronic-service", title: "E-service under URCP 5: when e-filing counts as service" },
   { href: "/blog/utah-court-filing-fees", title: "Utah court filing fees in 2026" },
   { href: "/blog/utah-efiling-rejected", title: "Why Utah e-filings get rejected, and how to refile" },
+  { href: "/utah-e-filing-providers", title: "Utah’s four e-filing providers, compared" },
 ];
 
 export default function UtahEfiling() {
