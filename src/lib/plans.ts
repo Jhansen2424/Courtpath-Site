@@ -69,13 +69,54 @@ export const BAR_STATES: Record<BarState, { name: string; bar: string }> = {
 export const formatDate = (d: Date, month: "long" | "short" = "long") =>
   d.toLocaleDateString("en-US", { timeZone: "America/Denver", month, day: "numeric", year: "numeric" });
 
-export const PLANS: Record<PublicPlan, { name: string; price: string; unit: string; after: string }> = {
-  basic: { name: "Basic", price: "$10", unit: "per month", after: `$10 a month with ${BASIC_FILINGS} filings, $4 each after that` },
-  "criminal-defense": { name: "Criminal Defense", price: "$9.99", unit: "per month", after: "$9.99 a month" },
-  unlimited: { name: "Unlimited", price: "$25", unit: "per month", after: "$25 a month" },
-  firm: { name: "Firm", price: "$21", unit: "per attorney / month", after: "$21 per attorney a month" },
-  california: { name: "California Unlimited", price: "$175", unit: "per attorney / month", after: "$175 per attorney a month" },
+/**
+ * Plan prices in US dollars, for the pricing cards (components/PricingPlans.tsx), PLANS, and the structured
+ * data and /llms.txt that give them to search engines and AI answers (lib/productSchema.ts, app/llms.txt).
+ * Text that still spells a price out: the Unlimited card's "cheaper than Basic from 7 filings", the FAQs
+ * (content/home-faqs.ts, components/PricingFAQ.tsx), page titles and descriptions, and Stripe's prices.
+ */
+export const PRICE = {
+  basic: 10,
+  /** Each filing past Basic's BASIC_FILINGS, and Criminal Defense filings its plan doesn't cover. */
+  extraFiling: 4,
+  criminalDefense: 9.99,
+  unlimited: 25,
+  unlimitedYearly: 240,
+  /** Per attorney a month. */
+  firm: 21,
+  /** Per attorney a month. */
+  california: CA_RATE,
 };
+
+/** "$10", "$9.99". */
+export const usd = (amount: number) => (Number.isInteger(amount) ? `$${amount}` : `$${amount.toFixed(2)}`);
+
+export const PLANS: Record<PublicPlan, { name: string; price: string; unit: string; after: string }> = {
+  basic: { name: "Basic", price: usd(PRICE.basic), unit: "per month", after: `${usd(PRICE.basic)} a month with ${BASIC_FILINGS} filings, ${usd(PRICE.extraFiling)} each after that` },
+  "criminal-defense": { name: "Criminal Defense", price: usd(PRICE.criminalDefense), unit: "per month", after: `${usd(PRICE.criminalDefense)} a month` },
+  unlimited: { name: "Unlimited", price: usd(PRICE.unlimited), unit: "per month", after: `${usd(PRICE.unlimited)} a month` },
+  firm: { name: "Firm", price: usd(PRICE.firm), unit: "per attorney / month", after: `${usd(PRICE.firm)} per attorney a month` },
+  california: { name: "California Unlimited", price: usd(PRICE.california), unit: "per attorney / month", after: `${usd(PRICE.california)} per attorney a month` },
+};
+
+/**
+ * What the Utah plans include: the rows every pricing card lists (components/PricingPlans.tsx), and the
+ * feature list in the structured data and /llms.txt. Each plan includes the first PLAN_INCLUDES[plan] rows.
+ */
+export const PLAN_ROWS = [
+  "E-filing in every Utah district and justice court",
+  "Electronic service and case history",
+  "Help from our Utah support team",
+  "Paralegals and staff file for you",
+  "No per-filing fees",
+  "Several attorneys, with admin controls",
+  "The firm's filings and court notices in one place",
+];
+export const PLAN_INCLUDES = { basic: 3, unlimited: 5, firm: PLAN_ROWS.length };
+
+/** Criminal Defense's card on /pricing, and its description to search engines. */
+export const CRIMINAL_DEFENSE_INCLUDES =
+  "unlimited Appearances of Counsel and Notices of Limited Appearance, Requests for Discovery and Entries of Plea";
 
 export const isPublicPlan = (v: unknown): v is PublicPlan => typeof v === "string" && v in PLANS;
 
@@ -102,4 +143,4 @@ export const nameForBillingKey = (key: string | null | undefined) =>
     : key === "platinum" ? "Unlimited (yearly)" : key === "gold" ? "Firm" : key === "california" ? "California Unlimited" : "Courtpath";
 
 /** Firm price per attorney a month, the same at every firm size (Stripe's Gold price). */
-export const FIRM_RATE = 21;
+export const FIRM_RATE = PRICE.firm;

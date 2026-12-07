@@ -1,18 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { BASIC_FILINGS, FREE_DAYS } from "@/lib/plans";
-
-// Rows every card lists, so the plans compare at a glance; each plan marks which it includes.
-const rows = [
-  "E-filing in every Utah district and justice court",
-  "Electronic service and case history",
-  "Help from our Utah support team",
-  "Paralegals and staff file for you",
-  "No per-filing fees",
-  "Several attorneys, with admin controls",
-  "The firm's filings and court notices in one place",
-];
+import { BASIC_FILINGS, CRIMINAL_DEFENSE_INCLUDES, FREE_DAYS, PLAN_INCLUDES, PLAN_ROWS as rows, PRICE, usd } from "@/lib/plans";
 
 const plans = [
   {
@@ -20,11 +9,11 @@ const plans = [
     planId: "basic",
     tag: "For occasional filers",
     icon: "file",
-    price: "$10",
+    price: usd(PRICE.basic),
     unit: "/ month",
-    note: "Extra filings are $4 each, or switch to Unlimited.",
+    note: `Extra filings are ${usd(PRICE.extraFiling)} each, or switch to Unlimited.`,
     limit: { value: `${BASIC_FILINGS} filings`, label: "a month" },
-    includes: 3,
+    includes: PLAN_INCLUDES.basic,
     popular: false,
   },
   {
@@ -32,11 +21,11 @@ const plans = [
     planId: "unlimited",
     tag: "For regular filers",
     icon: "bolt",
-    price: "$25",
+    price: usd(PRICE.unlimited),
     unit: "/ month",
-    note: "Or $240 a year (save $60). Cheaper than Basic from 7 filings a month.",
+    note: `Or ${usd(PRICE.unlimitedYearly)} a year (save ${usd(PRICE.unlimited * 12 - PRICE.unlimitedYearly)}). Cheaper than Basic from 7 filings a month.`,
     limit: { value: "Unlimited", label: "filings" },
-    includes: 5,
+    includes: PLAN_INCLUDES.unlimited,
     popular: true,
     yearlyHref: "/signup/unlimited?billing=yearly",
   },
@@ -45,11 +34,11 @@ const plans = [
     planId: "firm",
     tag: "2 or more attorneys",
     icon: "building",
-    price: "$21",
+    price: usd(PRICE.firm),
     unit: "/ attorney / month",
     note: "The same price for every attorney, whatever the size of the firm.",
     limit: { value: "Unlimited", label: "filings for every attorney" },
-    includes: rows.length,
+    includes: PLAN_INCLUDES.firm,
     popular: false,
   },
 ];
@@ -155,7 +144,7 @@ export default function PricingPlans({ pageTitle = false }: { pageTitle?: boolea
               <div className="h-7 mt-1.5 mb-3 text-center text-sm">
                 {plan.yearlyHref && (
                   <Link href={plan.yearlyHref} className="text-gray-500 hover:text-accent-text underline">
-                    Or start yearly at $240
+                    Or start yearly at {usd(PRICE.unlimitedYearly)}
                   </Link>
                 )}
               </div>
@@ -179,12 +168,11 @@ export default function PricingPlans({ pageTitle = false }: { pageTitle?: boolea
             <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-2">
               <h3 className="text-xl font-bold text-gray-900">Criminal Defense</h3>
               <span className="text-sm text-gray-500">
-                <span className="text-2xl font-black text-gray-900">$9.99</span> / month
+                <span className="text-2xl font-black text-gray-900">{usd(PRICE.criminalDefense)}</span> / month
               </span>
             </div>
             <p className="text-sm text-gray-600">
-              For criminal defense attorneys: unlimited Appearances of Counsel and Notices of Limited Appearance, Requests for
-              Discovery and Entries of Plea. Everything else is $4 a filing.
+              For criminal defense attorneys: {CRIMINAL_DEFENSE_INCLUDES}. Everything else is {usd(PRICE.extraFiling)} a filing.
             </p>
           </div>
           <Link

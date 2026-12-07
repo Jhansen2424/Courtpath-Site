@@ -2,6 +2,7 @@ import Navbar from "@/components/Navbar";
 import PricingPlans from "@/components/PricingPlans";
 import PricingFAQ from "@/components/PricingFAQ";
 import Footer from "@/components/Footer";
+import ProductJsonLd from "@/components/ProductJsonLd";
 import { pageMetadata } from "@/lib/site";
 import { CALIFORNIA_SIGNUP_OPEN } from "@/lib/plans";
 
@@ -14,6 +15,7 @@ export const metadata = pageMetadata({
 export default function PricingPage() {
   return (
     <main id="main-content">
+      <ProductJsonLd />
       <Navbar />
       <PricingPlans pageTitle />
       {CALIFORNIA_SIGNUP_OPEN && (
