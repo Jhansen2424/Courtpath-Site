@@ -1,6 +1,8 @@
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import FaqSection from "@/components/FaqSection";
+import { faqPageJsonLd, type Faq } from "@/lib/faq";
 import { CONTACT, pageMetadata, UTAH_EFSP_LIST_URL } from "@/lib/site";
 import { BASIC_FILINGS, FREE_DAYS, PLANS } from "@/lib/plans";
 
@@ -118,11 +120,38 @@ const CHOOSING = [
   },
 ];
 
+/**
+ * Questions people ask about choosing a provider, shown on the page and sent as FAQPage data. Every number
+ * repeats a card above (same sources, same CHECKED date); change the card and the answer together.
+ */
+const FAQS: Faq[] = [
+  {
+    question: "How many certified e-filing providers does Utah have?",
+    answer:
+      "Four. The Utah State Courts' list of certified providers names eFlex from the Utah State Bar (certified May 2009, run by Tybera), Green Filing (September 2010), Judicialink (November 2012) and Courtpath (December 2019).",
+  },
+  {
+    question: "Which Utah e-filing provider costs the least?",
+    answer: `It depends on how often you file. Paying per filing costs $3.50 with Judicialink, $5 with eFlex and $6 with Green Filing, and Courtpath Basic is ${PLANS.basic.price} a month with ${BASIC_FILINGS} filings included. For unlimited filing, Judicialink is $19.95 per filer a month, Courtpath Unlimited is ${PLANS.unlimited.price} a month, eFlex is $26 a month and Green Filing Plus is $32 per attorney a month. These are the prices on each provider's website on ${CHECKED}.`,
+  },
+  {
+    question: "Does the court get the same filing whichever provider I use?",
+    answer:
+      "Yes. Every certified provider files into the Utah courts' e-filing system, and court filing fees are set by the court, not the provider. What differs is the price and the software you use to prepare the filing.",
+  },
+  {
+    question: "Can I change e-filing providers?",
+    answer:
+      "Yes. Your cases are in the court's system, not your provider's, so changing providers moves nothing. Open an account with the new provider and file your next document there; you don't need to close the old account first.",
+  },
+];
+
 const linkClass = "text-accent-text underline decoration-accent/40 hover:decoration-accent transition-colors";
 
 export default function UtahEfilingProvidersPage() {
   return (
     <main id="main-content">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqPageJsonLd(FAQS)) }} />
       <Navbar />
 
       <section className="bg-[#0a0a0a] pt-36 pb-16">
@@ -208,7 +237,9 @@ export default function UtahEfilingProvidersPage() {
         </div>
       </section>
 
-      <section className="py-16 bg-white">
+      <FaqSection faqs={FAQS} id="provider-questions" heading="Questions about Utah e-filing providers" className="bg-white" />
+
+      <section className="py-16 bg-gray-50 border-t border-gray-200">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-3xl font-bold text-gray-900 mb-6">Changing providers</h2>
           <p className="text-gray-600 leading-relaxed mb-4">
