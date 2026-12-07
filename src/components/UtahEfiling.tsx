@@ -50,6 +50,8 @@ const steps = [
 ];
 
 const guides = [
+  { href: "/utah-district-court-e-filing", title: "E-filing in Utah district courts: the rules for attorneys" },
+  { href: "/utah-justice-court-e-filing", title: "E-filing in Utah justice courts: the rules for attorneys" },
   { href: "/blog/how-to-efile-new-civil-case-utah-district-court", title: "How to e-file a new civil case in Utah district court" },
   { href: "/blog/utah-rule-5-electronic-service", title: "E-service under URCP 5: when e-filing counts as service" },
   { href: "/blog/utah-court-filing-fees", title: "Utah court filing fees in 2026" },
@@ -140,7 +142,7 @@ export default function UtahEfiling() {
               ))}
             </ul>
             <p className="mt-6 text-gray-600 leading-relaxed">
-              These guides cover Utah&rsquo;s state district courts. The federal U.S. District Court for the
+              These guides cover Utah&rsquo;s state district and justice courts. The federal U.S. District Court for the
               District of Utah uses its own system, CM/ECF.
             </p>
           </div>

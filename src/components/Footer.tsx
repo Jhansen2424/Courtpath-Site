@@ -10,6 +10,8 @@ const quickLinks = [
   { name: "Plans & Pricing", href: "/pricing" },
   { name: "Frequently Asked Questions", href: "/pricing#faq" },
   { name: "Tutorial Videos", href: "/tutorials" },
+  { name: "E-Filing in Utah District Courts", href: "/utah-district-court-e-filing" },
+  { name: "E-Filing in Utah Justice Courts", href: "/utah-justice-court-e-filing" },
   { name: "Utah E-Filing Providers Compared", href: "/utah-e-filing-providers" },
   // The blog link appears once at least one post is published.
   ...(getPublishedPosts().length > 0 ? [{ name: "Blog", href: "/blog" }] : []),

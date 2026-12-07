@@ -6,6 +6,8 @@ const ROUTES = [
   { path: "/", priority: 1 },
   { path: "/pricing", priority: 0.9 },
   { path: "/tutorials", priority: 0.7 },
+  { path: "/utah-district-court-e-filing", priority: 0.7 },
+  { path: "/utah-justice-court-e-filing", priority: 0.7 },
   { path: "/utah-e-filing-providers", priority: 0.7 },
   { path: "/about", priority: 0.6 },
   { path: "/contact", priority: 0.6 },
