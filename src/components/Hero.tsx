@@ -30,17 +30,17 @@ export default function Hero() {
           </div>
 
           {/* Main heading */}
-          <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold text-white mb-6 tracking-tight">
-            E-Filing
+          <h1 className="text-5xl sm:text-6xl md:text-7xl font-bold text-white mb-6 tracking-tight">
+            Utah Court <span className="whitespace-nowrap">E-Filing</span>
             <span className="block bg-gradient-to-r from-accent via-accent-light to-accent bg-clip-text text-transparent">
-              Made Simple.
+              for Attorneys.
             </span>
           </h1>
 
           {/* Subheading */}
           <p className="max-w-2xl text-lg sm:text-xl text-white/60 mb-6 leading-relaxed">
-            The modern platform for court document filing. Fast, secure, and
-            designed for legal professionals who demand excellence.
+            E-filing made simple. E-file and serve in Utah district and justice
+            courts, and keep every case and hearing in one place.
           </p>
 
           {/* Certification — verifiable on the Utah State Courts' provider list */}
