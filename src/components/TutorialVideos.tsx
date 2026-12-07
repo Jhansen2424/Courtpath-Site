@@ -1,29 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-
-const videos = [
-  {
-    id: "hdPoZsmXMiU",
-    title: "Step 1 – Signing up and creating an account",
-    description: "Learn how to create your Courtpath account and get started with e-filing",
-  },
-  {
-    id: "Omj00p2cW7Q",
-    title: "Step 2 – Filing a new case",
-    description: "Step-by-step guide to filing a new case in the Courtpath system",
-  },
-  {
-    id: "AYp04iqrWZA",
-    title: "Step 3 – Enter an Appearance",
-    description: "How to enter an appearance for an existing case",
-  },
-  {
-    id: "Zwb_HFNLzwU",
-    title: "Step 4 – Filing documents in a case",
-    description: "Complete walkthrough of filing documents in an existing case",
-  },
-];
+import { TUTORIAL_VIDEOS } from "@/content/tutorial-videos";
 
 export default function TutorialVideos() {
   const sectionRef = useRef<HTMLDivElement>(null);
@@ -57,7 +35,7 @@ export default function TutorialVideos() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Videos Grid */}
         <div className="grid md:grid-cols-2 gap-12">
-          {videos.map((video, index) => (
+          {TUTORIAL_VIDEOS.map((video, index) => (
             <div
               key={video.id}
               className={`transition-all duration-700 ${
