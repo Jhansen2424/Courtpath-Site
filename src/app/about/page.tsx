@@ -2,7 +2,6 @@ import Navbar from "@/components/Navbar";
 import AboutHero from "@/components/AboutHero";
 import WhyWeBuilt from "@/components/WhyWeBuilt";
 import ExclusiveFeatures from "@/components/ExclusiveFeatures";
-import Testimonials from "@/components/Testimonials";
 import LeaderSection from "@/components/LeaderSection";
 import Footer from "@/components/Footer";
 import { pageMetadata } from "@/lib/site";
@@ -20,7 +19,6 @@ export default function AboutPage() {
       <AboutHero />
       <WhyWeBuilt />
       <ExclusiveFeatures />
-      <Testimonials />
       <LeaderSection />
       <Footer />
     </main>
