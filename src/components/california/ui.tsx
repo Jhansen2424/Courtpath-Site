@@ -175,20 +175,17 @@ export function GuideHero({
             <h2 id="cheat-sheet" className="text-sm font-bold uppercase tracking-[0.14em]">Cheat sheet</h2>
             <span className="text-sm font-semibold">{sheetTitle}</span>
           </div>
-          <dl className="grid grid-cols-2 gap-px bg-slate-200">
+          <ul className="grid grid-cols-2 gap-px bg-slate-200">
             {numbers.map((n, i) => (
-              <div key={n.label} className={`bg-white px-5 py-4 ${i === numbers.length - 1 && numbers.length % 2 ? "col-span-2" : ""}`}>
-                <dt className="sr-only">{n.label}</dt>
-                <dd>
-                  <span className={`${serif.className} block text-2xl leading-tight text-primary-dark sm:text-[1.7rem]`}>{n.value}</span>
-                  <span className="mt-1 block text-sm leading-snug text-slate-600">
-                    {n.label}
-                    <Cite sources={n.sources} index={index} />
-                  </span>
-                </dd>
-              </div>
+              <li key={n.label} className={`bg-white px-5 py-4 ${i === numbers.length - 1 && numbers.length % 2 ? "col-span-2" : ""}`}>
+                <span className={`${serif.className} block text-2xl leading-tight text-primary-dark sm:text-[1.7rem]`}>{n.value}</span>
+                <span className="mt-1 block text-sm leading-snug text-slate-600">
+                  {n.label}
+                  <Cite sources={n.sources} index={index} />
+                </span>
+              </li>
             ))}
-          </dl>
+          </ul>
         </aside>
       </div>
     </section>
