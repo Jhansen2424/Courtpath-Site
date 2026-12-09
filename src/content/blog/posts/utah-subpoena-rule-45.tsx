@@ -41,7 +41,7 @@ export const meta: PostMeta = {
     "Utah subpoena rules under URCP 45: who issues one, notice to parties first, witness fees, the 14-day rule for documents, objections and foreign subpoenas.",
   category: "Rules and fees",
   status: "published",
-  publishedAt: "2026-12-15",
+  publishedAt: "2026-12-09",
   updatedAt: "2026-12-09",
   author: "Courtpath",
   faqs: [
