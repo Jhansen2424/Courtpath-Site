@@ -3,6 +3,7 @@ import Image from "next/image";
 import PhoneLink from "@/components/PhoneLink";
 import { getPublishedPosts } from "@/content/blog";
 import PrivacyChoicesLink from "@/components/PrivacyChoicesLink";
+import { CA_HUB_PATH } from "@/lib/californiaCourts";
 
 const quickLinks = [
   { name: "Home", href: "/" },
@@ -13,6 +14,7 @@ const quickLinks = [
   { name: "E-Filing in Utah District Courts", href: "/utah-district-court-e-filing" },
   { name: "E-Filing in Utah Justice Courts", href: "/utah-justice-court-e-filing" },
   { name: "Utah E-Filing Providers Compared", href: "/utah-e-filing-providers" },
+  { name: "E-Filing in California Superior Courts", href: CA_HUB_PATH },
   // The blog link appears once at least one post is published.
   ...(getPublishedPosts().length > 0 ? [{ name: "Blog", href: "/blog" }] : []),
   { name: "Contact", href: "/contact" },

@@ -5,13 +5,23 @@ import Link from "next/link";
 import Image from "next/image";
 import { APP_LOGIN_URL } from "@/lib/site";
 
-export default function Navbar() {
+/**
+ * The site's top bar. Pages for another state's attorneys pass their own pricing page and sign-up
+ * button (the California court pages send people to California pricing, not Utah's).
+ */
+export default function Navbar({
+  pricingHref = "/pricing",
+  cta = { href: "/signup/basic", label: "Get Started" },
+}: {
+  pricingHref?: string;
+  cta?: { href: string; label: string };
+} = {}) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const navLinks = [
     { name: "Home", href: "/" },
     { name: "About", href: "/about" },
-    { name: "Pricing", href: "/pricing" },
+    { name: "Pricing", href: pricingHref },
     { name: "Tutorial Videos", href: "/tutorials" },
     { name: "Contact", href: "/contact" },
   ];
@@ -67,10 +77,10 @@ export default function Navbar() {
               Log In
             </a>
             <Link
-              href="/signup/basic"
+              href={cta.href}
               className="px-6 py-2.5 text-sm text-primary-dark bg-accent hover:bg-accent-light rounded-lg transition-colors font-semibold shadow-md hover:shadow-lg"
             >
-              Get Started
+              {cta.label}
             </Link>
           </div>
 
@@ -131,11 +141,11 @@ export default function Navbar() {
                 Log In
               </a>
               <Link
-                href="/signup/basic"
+                href={cta.href}
                 className="mx-4 my-2 px-4 py-3 text-center text-primary-dark bg-accent hover:bg-accent-light rounded-lg transition-colors font-semibold"
                 onClick={() => setMobileMenuOpen(false)}
               >
-                Get Started
+                {cta.label}
               </Link>
             </div>
           </div>

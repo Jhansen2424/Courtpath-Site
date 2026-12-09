@@ -68,3 +68,22 @@ From the Oct 2, 2026 SEO audit of courtpath.com.
 
 ## Review
 - tsc and next build pass. Locally (next dev): an ad URL with utm tags + gclid is kept; the form posts, the entry email (logged locally) shows "First came from: google / cpc / ca_prelaunch"; honeypot entries send nothing; bad county or email is refused; typed HTML is escaped in the email.
+
+# California county e-filing pages (branch: feat/california-county-pages)
+
+## Done in this branch
+- [x] /california-superior-court-e-filing hub: statewide rules (CRC 2.250-2.259, CCP 1010.6, AB 540), county table, savings calculator
+- [x] County pages for Los Angeles, Orange, San Bernardino, San Diego and Santa Clara; every fact sourced to the court's own rules, orders, FAQs or forms (checked Dec 9, 2026)
+- [x] Coverage notes say only what eFileCA carries in each county (LA civil, Orange civil/probate and San Diego civil use other systems)
+- [x] EfilingGuidePage takes optional nav, actions, steps heading/intro, breadcrumbs (BreadcrumbList JSON-LD), disclaimer and extra sections; Utah output unchanged
+- [x] Navbar takes pricingHref and cta; California pages point to /california/pricing and the pilot signup
+- [x] Sitemap and footer link the new pages
+
+## Re-check
+- [ ] After Jan 1, 2027: AB 540 ends the 2-court-day e-service extension; update the hub's electronic-service fact and FAQ
+- [ ] Jan 2027: San Diego General Orders 010126-20A and 102626-38 expire Dec 31, 2026 unless renewed
+- [ ] Santa Clara FAQ's 5 p.m. cutoff vs. the midnight rule: drop the note if the court updates its FAQ
+
+## Review
+- tsc and next build pass; all 86 external source links resolve (leginfo blocks scripts but opens in a browser).
+- next start: all six pages render with Organization, Article, FAQPage and BreadcrumbList JSON-LD, canonical URLs, the pilot CTA and California pricing link; Utah guide pages keep Get Started and /pricing with no breadcrumbs. No horizontal overflow at 375px; the county table stacks as cards on phones.
