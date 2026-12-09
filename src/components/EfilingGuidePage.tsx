@@ -8,24 +8,13 @@ import { getPost } from "@/content/blog";
 
 export type Source = { title: string; url: string };
 export type GuideFact = { label: string; body: React.ReactNode; sources?: Source[] };
-export type GuideLink = { href: string; label: string };
-
-const UTAH_ACTIONS: GuideLink[] = [
-  { href: "/pricing", label: "See plans and pricing" },
-  { href: "/tutorials", label: "Watch how it works" },
-];
-const UTAH_DISCLAIMER =
-  "Courtpath is a certified e-filing service provider, not a law firm, and this page is general information, not legal advice.";
 
 /**
- * A reference page on e-filing in one kind of court (app/utah-district-court-e-filing, the California superior
- * court pages and friends). It
+ * A reference page on e-filing in one kind of Utah court (app/utah-district-court-e-filing and friends). It
  * answers the question in its first paragraph, for searchers and for AI answers that quote one sentence; then
  * the rules at a glance, each with the primary source it comes from; then how it works in Courtpath, the
  * related guides, questions (shown and sent as FAQPage data) and every source with the date it was checked.
  * Facts come only from the courts' own pages and rules: a fact with no source doesn't go on the page.
- * The defaults are Utah's (pricing, sign-up, the "certified provider" line); other states pass their own, and
- * `children` adds sections after the rules (a county table, a calculator).
  */
 export default function EfilingGuidePage({
   path,
@@ -39,14 +28,6 @@ export default function EfilingGuidePage({
   faqs,
   checked,
   checkedIso,
-  nav,
-  actions = UTAH_ACTIONS,
-  stepsHeading = "How it works in Courtpath",
-  stepsIntro,
-  guidesHeading = "Guides",
-  breadcrumbs,
-  disclaimer = UTAH_DISCLAIMER,
-  children,
 }: {
   path: string;
   eyebrow: string;
@@ -61,19 +42,6 @@ export default function EfilingGuidePage({
   faqs: Faq[];
   checked: string;
   checkedIso: string;
-  /** The top bar's pricing link and button, when they aren't Utah's. */
-  nav?: { pricingHref: string; cta: { href: string; label: string } };
-  /** The buttons under the steps. */
-  actions?: GuideLink[];
-  stepsHeading?: string;
-  /** A note above the steps, e.g. when Courtpath opens in this court. */
-  stepsIntro?: React.ReactNode;
-  guidesHeading?: string;
-  /** The trail above the heading and in BreadcrumbList data, ending with this page. */
-  breadcrumbs?: { name: string; path: string }[];
-  /** Who Courtpath is and that this isn't legal advice, before "Rules change". */
-  disclaimer?: string;
-  children?: React.ReactNode;
 }) {
   const guides = guideSlugs
     .map((slug) => getPost(slug))
@@ -91,35 +59,16 @@ export default function EfilingGuidePage({
     author: { "@id": `${SITE_URL}/#organization` },
     publisher: { "@id": `${SITE_URL}/#organization` },
   };
-  const breadcrumbJsonLd = breadcrumbs && {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: breadcrumbs.map((b, i) => ({ "@type": "ListItem", position: i + 1, name: b.name, item: `${SITE_URL}${b.path}` })),
-  };
   const linkClass = "text-accent-text underline decoration-accent/40 hover:decoration-accent transition-colors";
 
   return (
     <main id="main-content">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqPageJsonLd(faqs)) }} />
-      {breadcrumbJsonLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />}
-      <Navbar {...nav} />
+      <Navbar />
 
       <section className="bg-[#0a0a0a] pt-36 pb-16">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          {breadcrumbs && breadcrumbs.length > 1 && (
-            <nav aria-label="Breadcrumb" className="mb-6 text-sm text-white/60">
-              <ol className="flex flex-wrap items-center gap-2">
-                {breadcrumbs.slice(0, -1).map((b) => (
-                  <li key={b.path} className="flex items-center gap-2">
-                    <Link href={b.path} className="hover:text-white underline-offset-2 hover:underline">{b.name}</Link>
-                    <span aria-hidden="true">/</span>
-                  </li>
-                ))}
-                <li aria-current="page" className="text-white/80">{breadcrumbs[breadcrumbs.length - 1].name}</li>
-              </ol>
-            </nav>
-          )}
           <span className="inline-block px-4 py-1.5 bg-accent/15 text-accent-light text-sm font-medium rounded-full mb-6">
             {eyebrow}
           </span>
@@ -158,13 +107,10 @@ export default function EfilingGuidePage({
         </div>
       </section>
 
-      {children}
-
       <section className="py-16 bg-gray-50 border-y border-gray-200">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 grid gap-12 lg:grid-cols-2">
           <div>
-            <h2 className="text-2xl font-bold text-gray-900 mb-6">{stepsHeading}</h2>
-            {stepsIntro && <div className="mb-6 text-gray-700 leading-relaxed">{stepsIntro}</div>}
+            <h2 className="text-2xl font-bold text-gray-900 mb-6">How it works in Courtpath</h2>
             <ol className="space-y-5">
               {steps.map((step, i) => (
                 <li key={i} className="flex gap-4">
@@ -176,23 +122,16 @@ export default function EfilingGuidePage({
               ))}
             </ol>
             <div className="mt-8 flex flex-wrap gap-4">
-              {actions.map((a, i) => (
-                <Link
-                  key={a.href}
-                  href={a.href}
-                  className={
-                    i === 0
-                      ? "px-6 py-3 bg-accent text-primary-dark font-medium rounded-lg hover:bg-accent-light transition-colors"
-                      : "px-6 py-3 text-gray-900 font-medium rounded-lg border border-gray-300 hover:bg-white transition-colors"
-                  }
-                >
-                  {a.label}
-                </Link>
-              ))}
+              <Link href="/pricing" className="px-6 py-3 bg-accent text-primary-dark font-medium rounded-lg hover:bg-accent-light transition-colors">
+                See plans and pricing
+              </Link>
+              <Link href="/tutorials" className="px-6 py-3 text-gray-900 font-medium rounded-lg border border-gray-300 hover:bg-white transition-colors">
+                Watch how it works
+              </Link>
             </div>
           </div>
           <div>
-            <h2 className="text-2xl font-bold text-gray-900 mb-6">{guidesHeading}</h2>
+            <h2 className="text-2xl font-bold text-gray-900 mb-6">Guides</h2>
             <ul className="divide-y divide-gray-200 rounded-2xl border border-gray-200 bg-white">
               {[...guides.map((p) => ({ href: `/blog/${p.meta.slug}`, title: p.meta.title })), ...related].map((g) => (
                 <li key={g.href}>
@@ -224,7 +163,8 @@ export default function EfilingGuidePage({
             ))}
           </ul>
           <p className="mt-6 text-sm text-gray-500">
-            {disclaimer} Rules change; check the linked rule before you rely on a detail. Checked {checked}.
+            Courtpath is a certified e-filing service provider, not a law firm, and this page is general information,
+            not legal advice. Rules change; check the linked rule before you rely on a detail. Checked {checked}.
           </p>
         </div>
       </section>

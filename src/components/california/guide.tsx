@@ -1,14 +1,10 @@
-import type { ComponentProps } from "react";
-import type EfilingGuidePage from "@/components/EfilingGuidePage";
 import type { Source } from "@/components/EfilingGuidePage";
-import { CALIFORNIA_SIGNUP_OPEN, CA_CTA, CA_RATE, FREE_DAYS } from "@/lib/plans";
-import { CA_COURTS, CA_HUB_PATH, type CaCourtSlug } from "@/lib/californiaCourts";
 
 /**
- * What the California court reference pages share: the statewide sources (read December 9, 2026), the
- * Courtpath steps and buttons, and the related pages. The county facts live on each county's page. Until
- * California sign-up opens (CALIFORNIA_SIGNUP_OPEN), the pages say Courtpath is launching and offer a pilot
- * spot; they never say Courtpath files in a court before it does.
+ * What the California court guides share: the date they were checked, the statewide sources (read December 9,
+ * 2026) and the Courtpath steps. The layout is in ./ui.tsx and ./CourtGuide.tsx; each county's rules are on its
+ * page. Until California sign-up opens (CALIFORNIA_SIGNUP_OPEN), the pages say Courtpath is launching and offer a
+ * pilot spot; they never say Courtpath files in a court before it does.
  */
 export const CA_CHECKED = "December 9, 2026";
 export const CA_CHECKED_ISO = "2026-12-09";
@@ -49,44 +45,6 @@ export const CA_SOURCES = {
 } satisfies Record<string, Source>;
 
 
-/** The props every California guide page passes to EfilingGuidePage, with `where` naming the court. */
-export function caGuideProps({
-  where,
-  coverage,
-}: {
-  /** "San Diego" or "California". */
-  where: string;
-  /** Which of this court's case types go through eFileCA, as a sentence, for the Courtpath note. */
-  coverage?: string;
-}): Pick<
-  ComponentProps<typeof EfilingGuidePage>,
-  "nav" | "actions" | "stepsHeading" | "stepsIntro" | "guidesHeading" | "disclaimer" | "checked" | "checkedIso"
-> {
-  return {
-    nav: { pricingHref: "/california/pricing", cta: { href: CA_SIGNUP, label: CA_CTA } },
-    actions: [
-      { href: CA_SIGNUP, label: CA_CTA },
-      { href: "/california", label: "See pricing and savings" },
-    ],
-    stepsHeading: CALIFORNIA_SIGNUP_OPEN ? "How it works in Courtpath" : "Filing with Courtpath",
-    stepsIntro: (
-      <>
-        <p>
-          {CALIFORNIA_SIGNUP_OPEN
-            ? `Courtpath files in ${where} through eFileCA for $${CA_RATE} per attorney a month, with no Courtpath fee per filing. The first ${FREE_DAYS} days are free.`
-            : `Courtpath is launching in California on eFileCA, opening first to a small group of firms. Reserve a pilot spot and we’ll set up your firm and help with your first filing. Then it’s $${CA_RATE} per attorney a month for unlimited filings, with the first ${FREE_DAYS} days free.`}
-        </p>
-        {coverage && <p className="mt-3">{coverage}</p>}
-      </>
-    ),
-    guidesHeading: "California e-filing",
-    disclaimer:
-      "Courtpath is an e-filing service provider, not a law firm, and this page is general information, not legal advice.",
-    checked: CA_CHECKED,
-    checkedIso: CA_CHECKED_ISO,
-  };
-}
-
 /** How filing works in Courtpath's California app (the screens on /california). */
 export const CA_STEPS = [
   "Create your account with your State Bar number, then link the eFileCA login you already have, or create one from Courtpath.",
@@ -94,15 +52,6 @@ export const CA_STEPS = [
   "Review & Submit shows the court’s filing fee, the e-filing fees and the card fee before you send it. Courtpath adds nothing per filing.",
   "Every filing’s status is in one list. A returned filing shows the clerk’s reason and a Fix & resubmit button, and you can serve the other parties electronically where permitted.",
 ];
-
-/** The other California pages, for the Guides column: the statewide page first, then the other counties. */
-export function caRelated(current?: CaCourtSlug) {
-  return [
-    ...(current ? [{ href: CA_HUB_PATH, title: "E-filing in California superior courts: the statewide rules" }] : []),
-    ...CA_COURTS.filter((c) => c.slug !== current).map((c) => ({ href: c.path, title: `E-filing in ${c.shortName}` })),
-    { href: "/california/pricing", title: "Courtpath’s California pricing and FAQ" },
-  ];
-}
 
 /** The link style inside a fact, as on the Utah pages. */
 export const CA_LINK = "text-accent-text underline decoration-accent/40 hover:decoration-accent";

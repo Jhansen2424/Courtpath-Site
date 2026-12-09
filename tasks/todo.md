@@ -87,3 +87,9 @@ From the Oct 2, 2026 SEO audit of courtpath.com.
 ## Review
 - tsc and next build pass; all 86 external source links resolve (leginfo blocks scripts but opens in a browser).
 - next start: all six pages render with Organization, Article, FAQPage and BreadcrumbList JSON-LD, canonical URLs, the pilot CTA and California pricing link; Utah guide pages keep Get Started and /pricing with no breadcrumbs. No horizontal overflow at 375px; the county table stacks as cards on phones.
+
+# California pages, redesign (Josh 12/9: "boring as hell… needs to speak to lawyers and paralegals")
+- [x] New layout for the hub and five county guides (components/california/ui.tsx, CourtGuide.tsx, Checklist.tsx): navy hero with a cheat sheet of key numbers, jump links, "which system" case-type cards (gold = eFileCA), rejection traps with stamps and fixes, Fix & resubmit screenshot, paper-only chips, an interactive pre-submit checklist, local quirks, a fee receipt with the Review & Submit screenshot and the calculator, Courtpath steps band, FAQ accordion, numbered footnotes to the sources
+- [x] Same sourced facts; re-checked San Diego LR 2.1.4.1 (serve GO + CIV-409 with the complaint) and the noon ex parte rule
+- [x] EfilingGuidePage back to its pre-California version (Utah only); caGuideProps/caRelated removed
+- Review: tsc + next build pass; all six pages have one H1, Article/FAQPage/BreadcrumbList JSON-LD, every footnote resolves, no duplicate ids, jump links resolve; no overflow at 375px; checklist ticks and counts
