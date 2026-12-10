@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Courtpath — certified e-filing for Utah courts";
+export const alt = "Courtpath — court e-filing for attorneys in California and Utah";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -22,10 +22,10 @@ export default function OpengraphImage() {
       >
         <div style={{ fontSize: 40, color: "#d4a441", fontWeight: 700 }}>Courtpath</div>
         <div style={{ fontSize: 76, fontWeight: 700, marginTop: 24, lineHeight: 1.1 }}>
-          Utah court e-filing, made simple.
+          Court e-filing, made simple.
         </div>
         <div style={{ fontSize: 32, marginTop: 32, color: "rgba(255,255,255,0.7)" }}>
-          Certified by the Utah State Courts for district and justice court filing.
+          Certified in Utah since 2019. Now launching in California.
         </div>
       </div>
     ),

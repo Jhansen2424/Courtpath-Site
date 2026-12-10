@@ -6,7 +6,7 @@ import Footer from "@/components/Footer";
 import { pageMetadata } from "@/lib/site";
 
 export const metadata = pageMetadata({
-  title: "Contact Courtpath | Utah E-Filing Support in Murray, UT",
+  title: "Contact Courtpath | E-Filing Support in Murray, UT",
   description: "Get in touch with Courtpath. We're here to help with your e-filing needs. Contact us by phone, email, or visit our office in Murray, UT.",
   path: "/contact",
 });

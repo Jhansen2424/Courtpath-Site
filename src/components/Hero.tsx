@@ -1,5 +1,43 @@
 import Link from "next/link";
 import { UTAH_EFSP_LIST_URL } from "@/lib/site";
+import { CA_CTA, CA_RATE, FREE_DAYS, PLANS } from "@/lib/plans";
+import { CA_SIGNUP } from "@/components/california/guide";
+import { CA_COURTS } from "@/lib/californiaCourts";
+
+/** "Los Angeles, Orange and Santa Clara" */
+const caCounties = CA_COURTS.map((c) => c.county).sort();
+const caCountyList = `${caCounties.slice(0, -1).join(", ")} and ${caCounties[caCounties.length - 1]}`;
+
+/**
+ * The homepage's first screen: Courtpath for attorneys in any state it files in, then a choice of state,
+ * in alphabetical order (California, Utah). Each state card says only what that state's own pages say:
+ * California from /california and lib/plans.ts (launching on eFileCA, the price), Utah from the
+ * certification (the Utah State Courts' provider list) and the Utah plans.
+ */
+const states = [
+  {
+    id: "california",
+    name: "California",
+    status: "Launching on eFileCA",
+    lines: [
+      `Starting with the ${caCountyList} superior courts.`,
+      `$${CA_RATE} per attorney a month, unlimited filings. First ${FREE_DAYS} days free.`,
+    ],
+    cta: { href: CA_SIGNUP, label: CA_CTA },
+    more: { href: "/california", label: "California e-filing" },
+  },
+  {
+    id: "utah",
+    name: "Utah",
+    status: "Certified since 2019",
+    lines: [
+      "Every Utah district and justice court. E-service comes with every plan.",
+      `Plans from ${PLANS.basic.price} a month. First ${FREE_DAYS} days free.`,
+    ],
+    cta: { href: "/signup/basic", label: "Start your free month" },
+    more: { href: "/pricing", label: "Utah plans and pricing" },
+  },
+];
 
 export default function Hero() {
   return (
@@ -21,8 +59,8 @@ export default function Hero() {
       />
 
       {/* Content */}
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-32">
-        <div className="flex flex-col items-center text-center min-h-[85vh] justify-center">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-36 pb-20">
+        <div className="flex flex-col items-center text-center min-h-[80vh] justify-center">
           {/* Badge */}
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/10 bg-white/5 backdrop-blur-sm mb-8">
             <span className="w-2 h-2 rounded-full bg-accent animate-pulse" />
@@ -31,54 +69,71 @@ export default function Hero() {
 
           {/* Main heading */}
           <h1 className="text-5xl sm:text-6xl md:text-7xl font-bold text-white mb-6 tracking-tight">
-            Utah Court <span className="whitespace-nowrap">E-Filing</span>
+            Court <span className="whitespace-nowrap">E-Filing</span>
             <span className="block bg-gradient-to-r from-accent via-accent-light to-accent bg-clip-text text-transparent">
               for Attorneys.
             </span>
           </h1>
 
           {/* Subheading */}
-          <p className="max-w-2xl text-lg sm:text-xl text-white/60 mb-6 leading-relaxed">
-            E-filing made simple. E-file and serve in Utah district and justice
-            courts, and keep every case and hearing in one place.
+          <p className="max-w-2xl text-lg sm:text-xl text-white/60 mb-12 leading-relaxed">
+            E-file, serve the other side, and keep every case and hearing in one place. Certified in Utah
+            since 2019, and now launching in California.
           </p>
 
-          {/* Certification — verifiable on the Utah State Courts' provider list */}
-          <p className="max-w-2xl text-sm sm:text-base text-white/70 mb-12">
-            Certified by the{" "}
-            <a
-              href={UTAH_EFSP_LIST_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-accent-light underline decoration-accent-light/40 hover:decoration-accent-light transition-colors"
-            >
-              Utah State Courts
-            </a>{" "}
-            for e-filing in district and justice courts since 2019.
-          </p>
+          {/* Choose a state (alphabetical) */}
+          <div id="choose-state" className="scroll-mt-36 w-full max-w-4xl">
+            <h2 className="text-sm font-medium uppercase tracking-[0.2em] text-white/50 mb-5">Where do you file?</h2>
+            <ul className="grid gap-5 sm:grid-cols-2 text-left">
+              {states.map((s) => (
+                <li
+                  key={s.id}
+                  className="group relative flex flex-col rounded-2xl border border-white/10 bg-white/[0.04] p-7 backdrop-blur-sm transition-colors hover:border-accent/40 hover:bg-white/[0.06]"
+                >
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
+                    <h3 className="text-3xl font-bold text-white">{s.name}</h3>
+                    <span className="text-xs font-semibold uppercase tracking-wider text-accent-light">{s.status}</span>
+                  </div>
+                  <div className="mt-4 space-y-2 text-white/65 leading-relaxed">
+                    {s.lines.map((line) => (
+                      <p key={line}>{line}</p>
+                    ))}
+                  </div>
+                  <div className="mt-auto pt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
+                    <Link
+                      href={s.cta.href}
+                      className="px-6 py-3 bg-accent text-primary-dark font-medium rounded-lg transition-all hover:bg-accent-light hover:shadow-[0_0_30px_rgba(212,164,65,0.3)]"
+                    >
+                      {s.cta.label}
+                    </Link>
+                    <Link href={s.more.href} className="text-sm font-medium text-white/80 underline decoration-white/30 underline-offset-4 hover:decoration-accent-light hover:text-white transition-colors">
+                      {s.more.label}
+                    </Link>
+                  </div>
+                </li>
+              ))}
+            </ul>
 
-          {/* CTA Buttons */}
-          <div className="flex flex-col sm:flex-row gap-4 mb-16">
-            <Link
-              href="/signup/basic"
-              className="group relative px-8 py-4 bg-accent text-primary-dark font-medium rounded-lg overflow-hidden transition-all hover:scale-105 hover:shadow-[0_0_40px_rgba(212,164,65,0.3)]"
-            >
-              <span className="relative z-10">Start Filing Today</span>
-              <div className="absolute inset-0 bg-gradient-to-r from-accent-light to-accent opacity-0 group-hover:opacity-100 transition-opacity" />
-            </Link>
-            <Link
-              href="/tutorials"
-              className="group px-8 py-4 text-white font-medium rounded-lg border border-white/20 hover:bg-white/5 transition-all flex items-center gap-2"
-            >
-              <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-                <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clipRule="evenodd" />
-              </svg>
-              Watch Demo
-            </Link>
+            {/* Certification: verifiable on the Utah State Courts' provider list */}
+            <p className="mt-6 text-sm text-white/55">
+              Courtpath is on the{" "}
+              <a
+                href={UTAH_EFSP_LIST_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-accent-light underline decoration-accent-light/40 hover:decoration-accent-light transition-colors"
+              >
+                Utah State Courts&rsquo; list of certified e-filing providers
+              </a>
+              .{" "}
+              <Link href="/tutorials" className="text-white/75 underline decoration-white/30 underline-offset-4 hover:text-white transition-colors">
+                Watch a demo
+              </Link>
+            </p>
           </div>
 
           {/* Stats */}
-          <div className="grid grid-cols-3 gap-8 sm:gap-16 pt-8 border-t border-white/10">
+          <div className="mt-14 grid grid-cols-3 gap-8 sm:gap-16 pt-8 border-t border-white/10">
             <div className="text-center">
               <p className="text-3xl sm:text-4xl font-bold text-white mb-1">99.9%</p>
               <p className="text-sm text-white/50">Uptime</p>

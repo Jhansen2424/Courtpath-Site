@@ -11,8 +11,8 @@ import { SITE_DEMO } from "@/lib/plans";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Courtpath | Utah Court E-Filing",
-  description: "Certified e-filing for Utah district and justice courts.",
+  title: "Courtpath | Court E-Filing for Attorneys",
+  description: "Court e-filing for attorneys: certified in Utah district and justice courts since 2019, and launching in California superior courts on eFileCA.",
 };
 
 const organizationJsonLd = {
@@ -24,7 +24,7 @@ const organizationJsonLd = {
   url: SITE_URL,
   logo: `${SITE_URL}/images/courtlogo.png`,
   description:
-    "Certified Electronic Filing Service Provider for the Utah State District and Justice Courts.",
+    "Court e-filing for attorneys: a certified Electronic Filing Service Provider for the Utah State District and Justice Courts since 2019, launching California superior court e-filing on eFileCA.",
   email: CONTACT.email,
   telephone: CONTACT.phoneE164,
   address: {
@@ -35,7 +35,10 @@ const organizationJsonLd = {
     postalCode: CONTACT.postalCode,
     addressCountry: "US",
   },
-  areaServed: { "@type": "State", name: "Utah" },
+  areaServed: [
+    { "@type": "State", name: "California" },
+    { "@type": "State", name: "Utah" },
+  ],
   sameAs: [CONTACT.linkedIn],
 };
 

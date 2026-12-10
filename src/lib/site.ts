@@ -22,7 +22,7 @@ export const CONTACT = {
   postalCode: "84107",
 };
 
-const OG_IMAGE = { url: "/opengraph-image", width: 1200, height: 630, alt: "Courtpath — certified e-filing for Utah courts" };
+const OG_IMAGE = { url: "/opengraph-image", width: 1200, height: 630, alt: "Courtpath — court e-filing for attorneys in California and Utah" };
 
 /**
  * Per-page metadata with a canonical URL and matching Open Graph / Twitter

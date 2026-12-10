@@ -7,7 +7,7 @@ import Footer from "@/components/Footer";
 import { pageMetadata } from "@/lib/site";
 
 export const metadata = pageMetadata({
-  title: "About Courtpath | Utah E-Filing Built by Attorneys",
+  title: "About Courtpath | Court E-Filing Built by Attorneys",
   description: "E-Filing designed by attorneys for attorneys. Learn about Courtpath's mission to simplify legal document filing.",
   path: "/about",
 });

@@ -1,11 +1,12 @@
 /**
- * The homepage's questions about e-filing in Utah, shown on the page (components/HomeFAQ.tsx) and given
- * to search engines as FAQPage structured data (app/page.tsx). Every answer restates something the site
- * already says: the certification (Hero, the court's provider list), the e-filing rule (the how-to-e-file
- * blog post), the courts and what each plan includes (components/PricingPlans.tsx), prices (lib/plans.ts)
- * and court fees (components/PricingFAQ.tsx). Change those first if a fact changes.
+ * The homepage's questions about e-filing in California and Utah, shown on the page (components/HomeFAQ.tsx)
+ * and given to search engines as FAQPage structured data (app/page.tsx). Every answer restates something the
+ * site already says: the certification (Hero, the court's provider list), the e-filing rule (the how-to-e-file
+ * blog post), the courts and what each plan includes (components/PricingPlans.tsx), prices (lib/plans.ts),
+ * court fees (components/PricingFAQ.tsx) and California's launch courts, price and fees (/california,
+ * /california/pricing). Change those first if a fact changes.
  */
-import { BASIC_FILINGS, FREE_DAYS, PLANS } from "@/lib/plans";
+import { BASIC_FILINGS, CALIFORNIA_SIGNUP_OPEN, CA_LAUNCH_COURTS, CA_RATE, FREE_DAYS, PLANS } from "@/lib/plans";
 
 export type HomeFaq = { question: string; answer: string };
 
@@ -26,8 +27,20 @@ export const HOME_FAQS: HomeFaq[] = [
       "Every Utah district and justice court. You can e-file a new case or add a filing to a case you are already in.",
   },
   {
-    question: "How much does it cost to e-file with Courtpath?",
+    question: "How much does it cost to e-file in Utah with Courtpath?",
     answer: `Basic is ${PLANS.basic.price} a month with ${BASIC_FILINGS} filings included, then $4 a filing. Unlimited is ${PLANS.unlimited.price} a month (or $240 a year) with no per-filing fees, and Firm is ${PLANS.firm.price} per attorney a month. Every new account gets its first ${FREE_DAYS} days free. Court filing fees are separate and set by the court.`,
+  },
+  {
+    question: "Can I e-file in California with Courtpath?",
+    answer: `Courtpath is launching California e-filing on eFileCA. At launch it files in the ${CA_LAUNCH_COURTS} superior courts; Los Angeles civil uses a different system, and more counties follow. ${
+      CALIFORNIA_SIGNUP_OPEN
+        ? `Sign up to start your free month.`
+        : `Until then, attorneys can reserve a pilot spot: we set up the firm and help with its first filing.`
+    }`,
+  },
+  {
+    question: "How much does California e-filing cost?",
+    answer: `$${CA_RATE} per attorney a month for unlimited California filings, with no Courtpath fee per filing. Court fees and Tyler's e-filing and card fees are charged at cost. The first ${FREE_DAYS} days are free.`,
   },
   {
     question: "Is electronic service included?",
