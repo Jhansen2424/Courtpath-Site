@@ -1,12 +1,13 @@
 import { CONTACT, SITE_URL } from "@/lib/site";
 import { BASIC_FILINGS, CRIMINAL_DEFENSE_INCLUDES, FREE_DAYS, PLAN_INCLUDES, PLAN_ROWS, PRICE, usd } from "@/lib/plans";
 import { getPublishedPosts } from "@/content/blog";
+import { CA_COURTS, CA_HUB_PATH } from "@/lib/californiaCourts";
 
 /**
  * /llms.txt (llmstxt.org): a plain-text summary of Courtpath for AI assistants and answer engines, with the
  * plans and prices from lib/plans.ts (the same facts as the structured data in lib/productSchema.ts), the
- * indexed pages and every published blog post. Only what the site already says; the ad-only and unindexed
- * pages (/free-trial, /switch, the California pages) stay out. Built once at build time.
+ * indexed pages, the court guides and every published blog post. Only what the site already says; the ad-only and
+ * unindexed pages (/free-trial, /switch, /california) stay out. Built once at build time.
  */
 export const dynamic = "force-static";
 
@@ -15,6 +16,10 @@ const includes = (n: number) => PLAN_ROWS.slice(0, n).join("; ");
 
 function llmsTxt() {
   const posts = getPublishedPosts().map(({ meta }) => link(meta.title, `/blog/${meta.slug}`, meta.description));
+  const caCourts = CA_COURTS.map((c) => {
+    const name = c.county === "Orange" ? "Orange County" : c.county;
+    return link(`E-filing in ${name} Superior Court`, c.path, `${c.mustEfile} must be e-filed. ${c.watch}`);
+  });
 
   return `# Courtpath
 
@@ -41,6 +46,8 @@ Prices are in US dollars. Every plan starts with the free month.
 ${[
   link("Pricing", "/pricing", "the plans, what each includes, and how the free month works."),
   link("Utah e-filing providers compared", "/utah-e-filing-providers", "Utah's certified e-filing providers side by side: prices, free trials, e-service and support."),
+  link("E-filing in Utah district courts", "/utah-district-court-e-filing", "who must e-file, the midnight deadline, PDF and RTF rules, fees, service and rejected filings, with sources."),
+  link("E-filing in Utah justice courts", "/utah-justice-court-e-filing", "criminal and small claims e-filing: who must e-file, exceptions, case types, how fees are paid and who to call, with sources."),
   link("Video tutorials", "/tutorials", "short videos on filing a new case, entering an appearance and filing in an existing case with Courtpath."),
   link("About", "/about", "Courtpath's story: e-filing designed by attorneys for attorneys."),
   link("Contact", "/contact", "phone, email and the office in Murray, Utah."),
@@ -49,6 +56,12 @@ ${[
 ## Utah e-filing guides
 
 ${posts.join("\n")}
+
+## California superior court e-filing guides
+
+Courtpath is launching California e-filing through eFileCA. These guides give each court's e-filing rules, each sourced to the court's rules, orders and forms.
+
+${[link("California superior court e-filing", CA_HUB_PATH, "who must e-file, the midnight filing rule, fees, and how the five courts differ."), ...caCourts].join("\n")}
 
 ## Optional
 
