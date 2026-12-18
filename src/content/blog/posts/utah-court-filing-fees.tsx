@@ -280,8 +280,9 @@ export default function Body() {
         </tbody>
       </table>
       <p>
-        The $10 justice court appeal fee does not cover the $240 trial de novo fee in district court.
-        Plan for both.
+        The $10{" "}
+        <PostLink slug="utah-appellate-efiling-notice-of-appeal">justice court appeal</PostLink> fee
+        does not cover the $240 trial de novo fee in district court. Plan for both.
       </p>
 
       <h2>Fee waivers: the affidavit of indigency</h2>

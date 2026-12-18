@@ -325,10 +325,11 @@ export default function Body() {
         hearings under the forcible entry and detainer statutes.
       </p>
       <p>
-        Appeals are unchanged. Under <a href={`${RULES}?type=urap&rule=4`}>URAP 4(a)(1)</a>, the
-        notice of appeal in a forcible entry or unlawful detainer action is due within 10 days after
-        entry of the judgment or order appealed from, not the usual 30. A commissioner cannot enter
-        a final, appealable order.
+        Appeals are unchanged. Under <a href={`${RULES}?type=urap&rule=4`}>URAP 4(a)(1)</a>, the{" "}
+        <PostLink slug="utah-appellate-efiling-notice-of-appeal">notice of appeal</PostLink> in a
+        forcible entry or unlawful detainer action is due within 10 days after entry of the
+        judgment or order appealed from, not the usual 30. A commissioner cannot enter a final,
+        appealable order.
       </p>
 
       <h2>What the courts haven’t published yet</h2>
