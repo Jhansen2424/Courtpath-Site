@@ -47,8 +47,11 @@ const HEADS_UP: Note = {
   body: (
     <>
       Through December 31, 2026, electronic service adds two court days to the time to respond (not to a notice of intention
-      to move for a new trial or to vacate a judgment, or a notice of appeal). AB 540 rewrites that rule without the
-      extension, starting January 1, 2027. Update your calendaring before then.
+      to move for a new trial or to vacate a judgment, or a notice of appeal).{" "}
+      <Link href="/blog/ab-540-california-electronic-service" className={CA_LINK}>
+        AB 540 rewrites that rule without the extension
+      </Link>
+      , starting January 1, 2027. Update your calendaring before then.
     </>
   ),
   sources: [S.ccp10106, S.ab540],
