@@ -53,7 +53,7 @@ ${[
   link("Contact", "/contact", "phone, email and the office in Murray, Utah."),
 ].join("\n")}
 
-## Utah e-filing guides
+## Utah and California e-filing articles
 
 ${posts.join("\n")}
 
@@ -66,7 +66,7 @@ ${[link("California superior court e-filing", CA_HUB_PATH, "who must e-file, the
 ## Optional
 
 ${[
-  link("Blog", "/blog", "all Utah e-filing articles."),
+  link("Blog", "/blog", "all Utah and California e-filing articles."),
   link("Terms of service", "/terms", "the terms for using Courtpath."),
   link("Privacy policy", "/privacy", "how Courtpath handles personal data."),
   link("Accessibility", "/accessibility", "Courtpath's accessibility statement."),

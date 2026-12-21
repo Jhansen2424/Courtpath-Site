@@ -9,9 +9,9 @@ const posts = getPublishedPosts();
 
 export const metadata: Metadata = {
   ...pageMetadata({
-    title: "Utah E-Filing Blog: Rules, Fees and How-Tos | Courtpath",
+    title: "Utah and California E-Filing Blog | Courtpath",
     description:
-      "Practical guides for Utah attorneys and paralegals on e-filing, e-service, court rules and filing fees.",
+      "Practical guides for Utah and California attorneys and paralegals on e-filing, e-service, court rules and filing fees.",
     path: "/blog",
   }),
   // Keep the index out of search until it has published posts.
@@ -24,10 +24,10 @@ export default function BlogIndexPage() {
       <Navbar />
       <header className="bg-gradient-to-br from-primary-dark via-primary to-primary-light pt-40 pb-16">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h1 className="text-4xl sm:text-5xl font-bold text-white">Utah E-Filing Blog</h1>
+          <h1 className="text-4xl sm:text-5xl font-bold text-white">Utah and California E-Filing Blog</h1>
           <p className="mt-4 max-w-2xl text-lg text-white/70">
-            Practical guides to Utah e-filing, e-service, court rules and fees, for attorneys and
-            the staff who file for them.
+            Practical guides to Utah and California e-filing, e-service, court rules and fees, for
+            attorneys and the staff who file for them.
           </p>
         </div>
       </header>

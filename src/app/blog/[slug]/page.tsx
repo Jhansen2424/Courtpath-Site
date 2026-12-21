@@ -163,8 +163,8 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         )}
 
         <p className="mt-10 text-xs text-gray-500">
-          This article is general information about Utah court procedure, not legal advice. Rules
-          and fees change; check the linked sources before relying on them.
+          This article is general information about court procedure, not legal advice. Rules and
+          fees change; check the linked sources before relying on them.
         </p>
       </article>
 
