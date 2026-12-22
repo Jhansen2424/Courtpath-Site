@@ -14,6 +14,7 @@ import * as criminalDiscovery from "./posts/utah-criminal-discovery-rule-16";
 import * as subpoenaRule45 from "./posts/utah-subpoena-rule-45";
 import * as appellateEfiling from "./posts/utah-appellate-efiling-notice-of-appeal";
 import * as ab540EService from "./posts/ab-540-california-electronic-service";
+import * as caProposedOrder from "./posts/california-proposed-order-efs-020";
 
 const allPosts: Post[] = [
   newCivilCase,
@@ -31,6 +32,7 @@ const allPosts: Post[] = [
   subpoenaRule45,
   appellateEfiling,
   ab540EService,
+  caProposedOrder,
 ].map((p) => ({ meta: p.meta, Body: p.default }));
 
 export function getPost(slug: string): Post | undefined {
