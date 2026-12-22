@@ -104,7 +104,13 @@ const RULES: Quirk[] = [
   },
   {
     title: "Proposed orders",
-    body: "E-file it as a PDF attached to form EFS-020, and send the court an editable word-processing version, with a copy to all parties. Courts add their own twists; the county guides have them.",
+    body: (
+      <>
+        E-file it as a PDF attached to{" "}
+        <Link href="/blog/california-proposed-order-efs-020" className={CA_LINK}>form EFS-020</Link>, and send the court an editable
+        word-processing version, with a copy to all parties. Courts add their own twists; the county guides have them.
+      </>
+    ),
     sources: [S.crc31312],
   },
 ];

@@ -1,6 +1,7 @@
+import Link from "next/link";
 import CourtGuide, { type CourtGuideData } from "@/components/california/CourtGuide";
 import type { Source } from "@/components/EfilingGuidePage";
-import { CA_SOURCES } from "@/components/california/guide";
+import { CA_LINK, CA_SOURCES } from "@/components/california/guide";
 import { pageMetadata } from "@/lib/site";
 
 /**
@@ -124,7 +125,14 @@ const GUIDE: CourtGuideData = {
   quirks: [
     {
       title: "Proposed orders ride on EFS-020",
-      body: "In civil cases, don’t submit one before the hearing on a regularly noticed motion. Afterwards, lodge it as a PDF attached to form EFS-020, with no attachments, and email an editable version (preferably Word) to the court. Probate proposed orders go on EFS-020 too.",
+      body: (
+        <>
+          In civil cases, don’t submit one before the hearing on a regularly noticed motion. Afterwards, lodge it as a PDF
+          attached to{" "}
+          <Link href="/blog/california-proposed-order-efs-020" className={CA_LINK}>form EFS-020</Link>, with no attachments, and email an
+          editable version (preferably Word) to the court. Probate proposed orders go on EFS-020 too.
+        </>
+      ),
       sources: [S.rule6, S.civilRules, S.probateRules],
     },
     {

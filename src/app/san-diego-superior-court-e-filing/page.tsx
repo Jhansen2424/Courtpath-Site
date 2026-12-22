@@ -1,6 +1,7 @@
+import Link from "next/link";
 import CourtGuide, { type CourtGuideData } from "@/components/california/CourtGuide";
 import type { Source } from "@/components/EfilingGuidePage";
-import { CA_SOURCES } from "@/components/california/guide";
+import { CA_LINK, CA_SOURCES } from "@/components/california/guide";
 import { pageMetadata } from "@/lib/site";
 
 /**
@@ -154,7 +155,13 @@ const GUIDE: CourtGuideData = {
     },
     {
       title: "Proposed orders go in twice",
-      body: "File the proposed order with your motion as an exhibit, then e-file it again as a new filing after the court rules. An editable version isn’t required; you may email one to efile@sdcourt.ca.gov.",
+      body: (
+        <>
+          <Link href="/blog/california-proposed-order-efs-020" className={CA_LINK}>File the proposed order</Link> with your motion as an
+          exhibit, then e-file it again as a new filing after the court rules. An editable version isn’t required; you may
+          email one to efile@sdcourt.ca.gov.
+        </>
+      ),
       sources: [S.civ409],
     },
     {
